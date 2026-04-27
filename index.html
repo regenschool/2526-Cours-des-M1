@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours 2 — Finance d'entreprise | Regen School</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink:#1a1a18;--ink-light:#3d3d38;--ink-muted:#7a7a72;
+  --parchment:#f8f5ef;--cream:#fdfaf5;--rule:#e2ddd6;
+  --accent:#2d5016;--accent-light:#4a7a28;--accent-pale:#eef4e8;
+  --amber:#c47a1e;--amber-pale:#fdf5e6;
+  --ruby:#8b1f2f;--ruby-pale:#fdf0f2;
+  --slate:#2c3e50;--slate-pale:#edf2f7;
+  --teal:#1a5f5f;--teal-pale:#e8f4f4;
+  --purple:#4a2060;--purple-pale:#f3edf8;
+  --font-d:'Playfair Display',Georgia,serif;
+  --font-b:'Source Serif 4',Georgia,serif;
+  --font-m:'JetBrains Mono','Courier New',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:17px}
+body{font-family:var(--font-b);background:var(--cream);color:var(--ink);line-height:1.75}
+
+.page-wrapper{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--ink);color:var(--parchment);padding:2rem 1.5rem;font-size:.8rem}
+.sidebar::-webkit-scrollbar{width:3px}
+.sidebar::-webkit-scrollbar-thumb{background:#444}
+.sb-logo{font-family:var(--font-d);font-size:1.05rem;font-weight:700;margin-bottom:.2rem}
+.sb-sub{color:#666;font-size:.7rem;margin-bottom:1.8rem;padding-bottom:1.2rem;border-bottom:1px solid #2a2a2a}
+.sb-label{text-transform:uppercase;letter-spacing:.12em;font-size:.6rem;color:#555;margin:1.4rem 0 .4rem}
+.sidebar nav a{display:flex;align-items:flex-start;gap:.5rem;color:#999;text-decoration:none;padding:.3rem .5rem;border-radius:4px;transition:background .15s,color .15s;line-height:1.4;margin-bottom:1px;font-size:.78rem}
+.sidebar nav a:hover{background:rgba(255,255,255,.07);color:var(--parchment)}
+.sidebar nav a .num{flex-shrink:0;font-family:var(--font-m);font-size:.6rem;color:#555;margin-top:.1rem}
+.sb-progress{margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid #2a2a2a}
+.progress-bar{height:3px;background:#2a2a2a;border-radius:2px;overflow:hidden;margin-top:.4rem}
+.progress-fill{height:100%;background:var(--accent-light);border-radius:2px;width:0%;transition:width .3s}
+.sb-time{font-size:.65rem;color:#555;margin-top:.4rem}
+
+/* MAIN */
+.main{min-width:0}
+
+/* HERO */
+.hero{background:var(--ink);color:var(--parchment);padding:5rem 4rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 60px,rgba(255,255,255,.012) 60px,rgba(255,255,255,.012) 61px)}
+.hero-eye{font-family:var(--font-m);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#7ab648;margin-bottom:1.4rem}
+.hero h1{font-family:var(--font-d);font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;line-height:1.15;margin-bottom:1.4rem;max-width:680px}
+.hero h1 em{font-style:italic;color:#a8d478}
+.hero-meta{display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:2rem;font-size:.8rem;color:#666}
+.hero-desc{max-width:600px;font-size:1rem;color:#b0ad9e;line-height:1.7}
+
+/* SECTIONS */
+.section{padding:4rem;border-bottom:1px solid var(--rule)}
+.section:last-child{border-bottom:none}
+.sec-header{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:2.5rem}
+.sec-num{font-family:var(--font-m);font-size:.68rem;color:var(--ink-muted);background:var(--rule);padding:.28rem .55rem;border-radius:3px;margin-top:.5rem;flex-shrink:0}
+.sec-tw{flex:1}
+.sec-tag{font-family:var(--font-m);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-light);margin-bottom:.35rem}
+h2{font-family:var(--font-d);font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:700;line-height:1.2;color:var(--ink)}
+h3{font-family:var(--font-d);font-size:1.25rem;font-weight:600;color:var(--ink);margin:2rem 0 .7rem}
+h4{font-family:var(--font-b);font-size:.95rem;font-weight:500;color:var(--ink-light);text-transform:uppercase;letter-spacing:.05em;margin:1.5rem 0 .5rem}
+p{margin-bottom:1rem}
+p:last-child{margin-bottom:0}
+
+/* OBJECTIVES */
+.objectives{background:var(--accent-pale);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:1.5rem 2rem;margin-bottom:2rem}
+.obj-title{font-family:var(--font-d);font-weight:600;color:var(--accent);margin-bottom:1rem;font-size:1rem}
+.objectives ul{list-style:none;display:grid;gap:.45rem}
+.objectives li{display:flex;align-items:flex-start;gap:.7rem;font-size:.9rem}
+.objectives li::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0;margin-top:.1rem}
+
+/* BOXES */
+.box{border-radius:8px;padding:1.4rem 1.8rem;margin:1.4rem 0}
+.box-title{font-family:var(--font-b);font-weight:500;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.box-title::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.box-retenir{background:var(--slate-pale);border:1px solid #c5d4e0}
+.box-retenir .box-title{color:var(--slate)}
+.box-retenir .box-title::before{background:var(--slate)}
+.box-exemple{background:var(--amber-pale);border:1px solid #e8c97a}
+.box-exemple .box-title{color:var(--amber)}
+.box-exemple .box-title::before{background:var(--amber)}
+.box-vigilance{background:var(--ruby-pale);border:1px solid #d4919b}
+.box-vigilance .box-title{color:var(--ruby)}
+.box-vigilance .box-title::before{background:var(--ruby)}
+.box-lecture{background:var(--teal-pale);border:1px solid #8ec5c5}
+.box-lecture .box-title{color:var(--teal)}
+.box-lecture .box-title::before{background:var(--teal)}
+.box-reperes{background:var(--purple-pale);border:1px solid #b89acf}
+.box-reperes .box-title{color:var(--purple)}
+.box-reperes .box-title::before{background:var(--purple)}
+.box-ouverture{background:#f0f4f0;border:1px solid #9dbf9d;border-left:4px solid var(--accent)}
+.box-ouverture .box-title{color:var(--accent)}
+.box-ouverture .box-title::before{background:var(--accent)}
+
+.reperes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem;margin-top:1rem}
+.repere-card{background:white;border-radius:6px;padding:.9rem;border-top:3px solid var(--purple)}
+.repere-label{font-size:.65rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--purple);margin-bottom:.4rem}
+.repere-card p{font-size:.85rem}
+
+/* QUESTIONS */
+.q-box{background:var(--ink);color:var(--parchment);border-radius:8px;padding:1.4rem 1.8rem;margin:1.4rem 0}
+.q-box .box-title{color:#7ab648}
+.q-box .box-title::before{background:#7ab648}
+.q-box ol{padding-left:1.2rem;display:grid;gap:.45rem}
+.q-box li{font-size:.9rem;color:#c4c0b8}
+
+/* BADGES */
+.badge{display:inline-block;font-family:var(--font-m);font-size:.6rem;letter-spacing:.08em;padding:.18rem .5rem;border-radius:20px;font-weight:500;text-transform:uppercase;vertical-align:middle;margin-left:.5rem}
+.badge-easy{background:#d4f0c0;color:#2a6010}
+.badge-med{background:#fde8c0;color:#8a4e10}
+.badge-hard{background:#f0d0d8;color:#7a1828}
+
+/* EXERCISES */
+.exercise{border:1px solid var(--rule);border-radius:8px;padding:1.4rem 1.8rem;margin:.9rem 0;background:white}
+.ex-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;flex-wrap:wrap;gap:.5rem}
+.ex-title{font-family:var(--font-d);font-weight:600;font-size:1rem}
+.ex-body{font-size:.9rem;line-height:1.7}
+.ex-body p{margin-bottom:.7rem}
+details{margin-top:1rem;border-top:1px dashed var(--rule);padding-top:1rem}
+summary{cursor:pointer;font-size:.8rem;font-weight:500;color:var(--accent-light);list-style:none;display:flex;align-items:center;gap:.5rem;user-select:none}
+summary::before{content:'▶';font-size:.58rem;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.corrige{margin-top:1rem;background:var(--accent-pale);border-radius:6px;padding:1.1rem 1.4rem;font-size:.86rem}
+.corrige h5{font-family:var(--font-b);font-weight:500;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.7rem}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;margin:1.4rem 0;border-radius:8px;border:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+thead tr{background:var(--ink);color:var(--parchment)}
+thead th{padding:.8rem 1.1rem;text-align:left;font-family:var(--font-b);font-weight:500;font-size:.75rem;letter-spacing:.05em}
+tbody td{padding:.7rem 1.1rem;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5}
+tbody tr:nth-child(even){background:var(--parchment)}
+tbody tr:last-child td{border-bottom:none}
+
+/* FORMULA */
+.formula{background:var(--ink);color:#a8e060;font-family:var(--font-m);font-size:.88rem;padding:.9rem 1.4rem;border-radius:6px;margin:1rem 0;overflow-x:auto;white-space:pre-wrap}
+.imath{font-family:var(--font-m);background:var(--parchment);border:1px solid var(--rule);border-radius:3px;padding:.03rem .38rem;font-size:.87em}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:1rem;margin:2.2rem 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--rule)}
+.divider span{font-family:var(--font-m);font-size:.62rem;color:var(--ink-muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+
+/* EXAMPLE BLOCK */
+.ex-block{margin:1.4rem 0;border-radius:8px;overflow:hidden}
+.ex-block-hd{background:var(--amber);color:white;padding:.55rem 1.4rem;font-size:.76rem;font-family:var(--font-b);font-weight:500;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
+.ex-block-bd{background:var(--amber-pale);padding:1.4rem;font-size:.9rem}
+.ex-block-bd p{margin-bottom:.7rem}
+
+/* PILLAR GRID */
+.pillar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.4rem 0}
+.pillar{border-radius:8px;padding:1.1rem;border-top:3px solid}
+.p-num{font-family:var(--font-m);font-size:.62rem;opacity:.6;margin-bottom:.4rem}
+.p-title{font-family:var(--font-d);font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.pillar p{font-size:.83rem;line-height:1.5}
+.p1{background:#eef4e8;border-color:var(--accent)}
+.p2{background:var(--amber-pale);border-color:var(--amber)}
+.p3{background:var(--slate-pale);border-color:var(--slate)}
+.p4{background:var(--ruby-pale);border-color:var(--ruby)}
+.p5{background:var(--teal-pale);border-color:var(--teal)}
+
+/* COST CARDS */
+.cost-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1.4rem 0}
+.cost-card{border-radius:8px;padding:1.1rem;border:1px solid}
+.cc-label{font-size:.65rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.45rem}
+.cc-title{font-family:var(--font-d);font-weight:600;font-size:1.05rem;margin-bottom:.45rem}
+.cc-def{font-size:.83rem;line-height:1.5;margin-bottom:.7rem}
+.cc-ex{list-style:none;font-size:.78rem}
+.cc-ex li{padding:.18rem 0 .18rem .85rem;position:relative;color:var(--ink-light)}
+.cc-ex li::before{content:'–';position:absolute;left:0;color:var(--ink-muted)}
+.cost-fix{background:var(--slate-pale);border-color:#c5d4e0}
+.cost-fix .cc-label{color:var(--slate)}
+.cost-var{background:var(--amber-pale);border-color:#e8c97a}
+.cost-var .cc-label{color:var(--amber)}
+.cost-semi{background:var(--teal-pale);border-color:#8ec5c5}
+.cost-semi .cc-label{color:var(--teal)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:1.8rem;margin:1.4rem 0}
+.timeline::before{content:'';position:absolute;left:.5rem;top:0;bottom:0;width:2px;background:var(--rule)}
+.tl-item{position:relative;margin-bottom:1.4rem;padding-left:1.4rem}
+.tl-item::before{content:'';position:absolute;left:-1.35rem;top:.38rem;width:9px;height:9px;background:var(--accent);border-radius:50%;border:2px solid var(--cream)}
+.tl-title{font-weight:500;font-size:.9rem;margin-bottom:.22rem}
+.tl-item p{font-size:.84rem;color:var(--ink-light)}
+
+/* SIG */
+.sig-block{background:var(--ink);border-radius:10px;overflow:hidden;margin:1.4rem 0}
+.sig-row{display:grid;grid-template-columns:1fr auto auto;padding:.75rem 1.4rem;border-bottom:1px solid #252525;gap:1rem;align-items:center;font-size:.86rem;color:#c4c0b8}
+.sig-row:last-child{border-bottom:none}
+.sig-hd{background:#111;color:#555;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em}
+.sig-total{background:#2a2a28;color:white;font-weight:500}
+.sig-result{background:var(--accent);color:white;font-weight:600}
+.sig-minus{color:#f08080}
+.sig-plus{color:#90d878}
+.sig-val{font-family:var(--font-m);text-align:right;min-width:80px}
+.sig-form{font-family:var(--font-m);font-size:.72rem;color:#555}
+
+/* CR TABLE */
+.cr-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.cr-table tr{border-bottom:1px solid var(--rule)}
+.cr-table td{padding:.55rem .9rem}
+.cr-table td:last-child{text-align:right;font-family:var(--font-m)}
+.cr-major td{background:var(--ink);color:var(--parchment);font-weight:500}
+.cr-sub td{background:#f0f0e8;font-weight:500;font-style:italic}
+.cr-minus td:first-child::before{content:'— ';color:var(--ruby)}
+.cr-pos td:last-child{color:var(--accent)}
+.cr-neg td:last-child{color:var(--ruby)}
+
+/* MODEL CARDS */
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1.4rem 0}
+.model-card{border:1px solid var(--rule);border-radius:8px;padding:1.2rem;background:white;transition:box-shadow .2s}
+.model-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.mc-icon{font-size:1.4rem;margin-bottom:.65rem}
+.mc-name{font-family:var(--font-d);font-weight:600;font-size:.95rem;margin-bottom:.4rem}
+.mc-tag{font-family:var(--font-m);font-size:.62rem;background:var(--rule);padding:.12rem .45rem;border-radius:10px;color:var(--ink-muted);display:inline-block;margin-bottom:.65rem}
+.model-card p{font-size:.83rem;line-height:1.5}
+.mc-metrics{margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.mc-m{font-size:.73rem;color:var(--ink-muted)}
+.mc-m strong{display:block;font-size:.78rem;color:var(--ink-light);font-weight:500}
+
+/* REGEN */
+.regen-section{background:linear-gradient(135deg,#1a2a12 0%,#0d1f1f 100%);color:var(--parchment)}
+.regen-section h2{color:#c8e6a0}
+.regen-section h3{color:#a0d8a0}
+.regen-section p{color:#c4c0b8}
+.regen-principle{border-left:3px solid #7ab648;padding-left:1rem;margin-bottom:1.4rem}
+.rp-title{font-family:var(--font-d);font-weight:600;color:#a8d478;margin-bottom:.4rem}
+
+/* CONCLUSION */
+.concl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.4rem 0}
+.concl-card{border-radius:8px;padding:1.2rem}
+.cc-title-c{font-family:var(--font-d);font-weight:600;font-size:.92rem;margin-bottom:.7rem}
+.cc-notions{background:var(--accent-pale)}
+.cc-notions .cc-title-c{color:var(--accent)}
+.cc-erreurs{background:var(--ruby-pale)}
+.cc-erreurs .cc-title-c{color:var(--ruby)}
+.cc-next{background:var(--amber-pale)}
+.cc-next .cc-title-c{color:var(--amber)}
+.check-list{list-style:none;display:grid;gap:.35rem}
+.check-list li{font-size:.86rem;display:flex;gap:.5rem;align-items:flex-start}
+.cc-notions .check-list li::before{content:'✓';color:var(--accent);flex-shrink:0;margin-top:.08rem;font-size:.8rem}
+.cc-erreurs .check-list li::before{content:'✗';color:var(--ruby);flex-shrink:0;margin-top:.08rem;font-size:.8rem}
+.cc-next .check-list li::before{content:'→';color:var(--amber);flex-shrink:0;margin-top:.08rem;font-size:.8rem}
+
+/* UTILITY */
+ul:not(.check-list):not(.cc-ex):not(.objectives ul){padding-left:1.2rem}
+ul:not(.check-list):not(.cc-ex):not(.objectives ul) li{margin-bottom:.28rem}
+strong{font-weight:600}
+em{font-style:italic}
+.text-muted{color:var(--ink-muted)}
+.mono{font-family:var(--font-m)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .page-wrapper{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto}
+  .hero,.section{padding:2.5rem 1.5rem}
+  .pillar-grid,.cost-cards,.model-grid,.reperes-grid,.concl-grid{grid-template-columns:1fr}
+  .sig-row{grid-template-columns:1fr auto}
+}
+@media(max-width:600px){
+  .hero,.section{padding:2rem 1rem}
+  .hero-meta{flex-direction:column;gap:.4rem}
+}
+@media print{
+  .sidebar{display:none}
+  .page-wrapper{grid-template-columns:1fr}
+  details{display:block}
+}
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">Regen School</div>
+  <div class="sb-sub">Finance d'entreprise — Cours 2</div>
+  <div class="sb-label">Sommaire</div>
+  <nav>
+    <a href="#intro"><span class="num">01</span>Introduction &amp; Rappel</a>
+    <a href="#modele"><span class="num">02</span>Décrypter un modèle éco.</a>
+    <a href="#couts"><span class="num">03</span>Comprendre les coûts</a>
+    <a href="#cr"><span class="num">04</span>Compte de résultat</a>
+    <a href="#sig"><span class="num">05</span>Soldes intermédiaires</a>
+    <a href="#exos"><span class="num">06</span>Exercices progressifs</a>
+    <a href="#modeles"><span class="num">07</span>Modèles &amp; Hybridation</a>
+    <a href="#regen"><span class="num">08</span>Ouverture Regen</a>
+    <a href="#concl"><span class="num">09</span>Conclusion</a>
+  </nav>
+  <div class="sb-progress">
+    <div style="font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:#555">Progression</div>
+    <div class="progress-bar"><div class="progress-fill" id="pFill"></div></div>
+    <div class="sb-time">4h — 9 sections — M1</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eye">Cours 2 / Finance d'entreprise</div>
+  <h1>De la génération de chiffre d'affaires<br><em>à la lecture de la performance</em></h1>
+  <div class="hero-meta">
+    <span>⏱ 4 heures</span>
+    <span>📐 Niveau M1</span>
+    <span>🌱 Regen School</span>
+    <span>📊 9 sections</span>
+  </div>
+  <p class="hero-desc">Ce cours vous fait passer d'une compréhension intuitive à une lecture structurée, analytique et critique de la performance économique d'une entreprise.</p>
+</header>
+
+<!-- OBJECTIFS -->
+<section class="section" style="padding:2.5rem 4rem;background:var(--parchment)">
+  <div class="objectives">
+    <div class="obj-title">🎯 Objectifs d'apprentissage — À la fin de ce cours, vous serez capable de :</div>
+    <ul>
+      <li>Décrypter un modèle économique de manière structurée</li>
+      <li>Distinguer et manipuler les coûts fixes, variables et semi-variables</li>
+      <li>Comprendre la logique d'un compte de résultat simple</li>
+      <li>Lire et interpréter les principaux soldes intermédiaires de gestion</li>
+      <li>Raisonner en termes de rentabilité et identifier le seuil d'équilibre</li>
+      <li>Identifier des leviers d'amélioration d'un modèle économique</li>
+      <li>Relier les choix économiques à leurs implications matérielles, sociales et environnementales</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 1 — INTRODUCTION -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="intro">
+  <div class="sec-header">
+    <div class="sec-num">01</div>
+    <div class="sec-tw">
+      <div class="sec-tag">Introduction &amp; Rappel actif — 20 min</div>
+      <h2>On sait générer du CA… mais est-ce rentable ?</h2>
+    </div>
+  </div>
+
+  <h3>Rappel du cours précédent</h3>
+  <p>Dans le premier cours, nous avons établi trois fondations. Premièrement, le <strong>rôle de la finance d'entreprise</strong> : un outil de lecture et de pilotage, pas seulement de comptabilité. Deuxièmement, les <strong>bases des modèles économiques</strong> : la manière dont une organisation crée, délivre et capture de la valeur. Troisièmement, l'<strong>équation fondamentale du chiffre d'affaires</strong> : <span class="imath">CA = Prix × Volume</span>, avec ses leviers et ses limites.</p>
+  <p>Un CA élevé est une bonne nouvelle. Mais c'est une information incomplète. Une entreprise peut réaliser 10 M€ de CA et perdre de l'argent. Une autre peut en faire 500 K€ et être très rentable. La question que nous allons explorer aujourd'hui est précisément celle qui sépare l'intuition de l'analyse : <strong>combien reste-t-il, après avoir payé tout ce qu'il a fallu dépenser pour générer ce CA ?</strong></p>
+
+  <div class="box box-retenir">
+    <div class="box-title">À retenir</div>
+    <p><strong>Le chiffre d'affaires est une condition nécessaire mais non suffisante.</strong> Ce qui compte, c'est la relation entre les revenus générés et les ressources consommées pour les produire. Cette relation s'appelle la <em>rentabilité</em>, et elle fait l'objet de ce cours.</p>
+  </div>
+
+  <div class="divider"><span>Mise en situation</span></div>
+
+  <h3>Le cas des deux pizzerias</h3>
+  <p>Imaginez deux pizzerias côte à côte dans le même quartier :</p>
+  <ul>
+    <li><strong>Pizzeria A :</strong> 80 pizzas à 14 €/jour → CA journalier : <strong>1 120 €</strong></li>
+    <li><strong>Pizzeria B :</strong> 40 pizzas à 22 €/jour → CA journalier : <strong>880 €</strong></li>
+  </ul>
+  <p>La pizzeria A fait plus de CA. Mais laquelle est la plus rentable ? Impossible de répondre sans connaître les coûts : loyer, personnel, matières premières, énergie, assurances… C'est précisément l'objet de ce cours : vous donner les outils pour répondre à cette question de manière rigoureuse.</p>
+
+  <div class="q-box">
+    <div class="box-title">Questions pour lancer la discussion</div>
+    <ol>
+      <li>Selon vous, quels sont les principaux coûts d'une pizzeria ? Lesquels varient selon le nombre de pizzas vendues ?</li>
+      <li>Peut-on imaginer une situation où vendre plus de pizzas ferait perdre de l'argent ? Dans quelles conditions ?</li>
+      <li>Qu'est-ce qui distingue, selon vous, un "bon" modèle économique d'un "mauvais" ?</li>
+      <li>Comment sauriez-vous si une entreprise que vous avez créée est réellement rentable ?</li>
+    </ol>
+  </div>
+
+  <div class="box box-ouverture">
+    <div class="box-title">Ouverture — Débat économique actuel</div>
+    <p><strong>Croissance du CA vs rentabilité : un changement de paradigme ?</strong> Dans les années 2010, de nombreuses startups (Uber, Lyft, Deliveroo, WeWork…) ont affiché des pertes massives pendant des années tout en levant des milliards. La logique : croître vite pour conquérir des parts de marché, devenir rentable ensuite. Ce modèle est sérieusement remis en question depuis 2022 : les investisseurs exigent désormais une rentabilité à court terme. L'idée que "on perdra de l'argent maintenant pour en gagner demain" est moins automatiquement acceptée qu'avant. Ce cours vous donne les outils pour analyser ces logiques de manière critique.</p>
+  </div>
+
+  <div class="divider"><span>Micro-exercices d'introduction</span></div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 1.1 — Classer des charges <span class="badge badge-easy">Facile</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Une boulangerie artisanale (CA annuel 180 000 €) présente les charges suivantes :</p>
+      <ul>
+        <li>Loyer du local : 18 000 €/an</li>
+        <li>Farine, beurre, sucre, levure : 32 000 €/an</li>
+        <li>Salaire du boulanger employé : 28 000 €/an</li>
+        <li>Électricité du four : 6 000 €/an</li>
+        <li>Assurance professionnelle : 2 400 €/an</li>
+        <li>Emballages et sacs : 1 800 €/an</li>
+      </ul>
+      <p><strong>Question :</strong> Classez chaque charge en "variable", "fixe" ou "semi-variable". Justifiez vos choix.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>Fixes :</strong> Loyer (18 000 €) — ne change pas si on vend 10 ou 1 000 baguettes. Assurance (2 400 €) — idem.</p>
+        <p><strong>Variables :</strong> Matières premières (32 000 €) — augmentent directement avec le volume. Emballages (1 800 €) — aussi.</p>
+        <p><strong>Semi-variables :</strong> Électricité (6 000 €) — part fixe (abonnement, four chauffe même à vide) + part variable (plus on cuit, plus ça consomme). Salaire (28 000 €) — fixe à court terme (le contrat existe), mais variable à long terme si l'activité triple (on recrute).</p>
+        <p><strong>Leçon clé :</strong> Le classement dépend souvent de l'horizon temporel et du niveau d'analyse. Il exige du jugement, pas seulement de la mécanique.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 1.2 — Le piège du CA croissant <span class="badge badge-med">Intermédiaire</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Un cabinet de conseil en développement durable réalise un CA de 300 000 € avec 3 consultants. L'année suivante, il recrute 3 consultants supplémentaires. Son CA passe à 500 000 €.</p>
+      <p><strong>Question :</strong> Est-ce une bonne nouvelle ? Quels éléments supplémentaires faut-il connaître ? Formulez au moins 4 questions précises que vous poseriez au dirigeant.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p>Le CA a augmenté de 200 000 €, mais cela ne dit rien sur la rentabilité. Questions essentielles :</p>
+        <ul>
+          <li><strong>Quels sont les coûts ajoutés ?</strong> 3 consultants représentent probablement 120 000 à 180 000 € de charges supplémentaires.</li>
+          <li><strong>Quelle est la marge par mission ?</strong> Si elle est faible, doubler le volume peut aggraver les pertes.</li>
+          <li><strong>Les prix ont-ils baissé</strong> pour attirer plus de clients (volume up, marge down) ?</li>
+          <li><strong>Les nouveaux consultants sont-ils aussi productifs</strong> que les anciens ? (courbe d'apprentissage)</li>
+          <li><strong>Les coûts fixes ont-ils augmenté</strong> (plus grand bureau, outils) ?</li>
+          <li><strong>Quel est le taux d'occupation</strong> (jours facturés / jours disponibles) ?</li>
+        </ul>
+        <p>Une augmentation de CA avec une augmentation encore plus forte des coûts dégrade le résultat. C'est une erreur classique en gestion d'entreprise.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 1.3 — Diagnostiquer sans compte de résultat <span class="badge badge-hard">Avancé</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Un entrepreneur vend des formations en ligne à 199 €. Il en vend environ 200/mois. Il dispose d'une plateforme technique, d'un chargé de marketing et d'intervenants rémunérés à la prestation.</p>
+      <p><strong>Question :</strong> Sans chiffres précis, construisez une grille d'analyse pour juger de la viabilité économique. Identifiez les informations critiques manquantes, les risques potentiels, et les leviers d'amélioration possibles.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>CA estimé :</strong> 199 × 200 = 39 800 €/mois → ~477 600 €/an.</p>
+        <p><strong>Informations critiques manquantes :</strong></p>
+        <ul>
+          <li>Coût d'acquisition client (CAC) : combien dépense-t-il en marketing pour chaque vente ?</li>
+          <li>Coût de délivrance : rémunération des intervenants, plateforme, supports</li>
+          <li>Coûts fixes : salaire marketing, abonnements, infrastructure</li>
+          <li>Taux de remboursement / satisfaction (risque qualité)</li>
+          <li>Tendance : les 200 ventes/mois sont-elles stables, croissantes ou déclinantes ?</li>
+        </ul>
+        <p><strong>Risques :</strong> Dépendance aux canaux payants (Google Ads, Meta), concurrence forte sur les formations en ligne, coûts intervenants potentiellement croissants, fidélisation faible.</p>
+        <p><strong>Leviers :</strong> Réduire le CAC (SEO, communauté), augmenter le panier moyen (upsell, certification), réduire les coûts variables (contenus evergreen autoproduits), fidéliser (abonnement mensuel).</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 2 — DÉCRYPTER UN MODÈLE ÉCONOMIQUE -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="modele">
+  <div class="sec-header">
+    <div class="sec-num">02</div>
+    <div class="sec-tw">
+      <div class="sec-tag">Décrypter un modèle économique — 45 min</div>
+      <h2>La grille de lecture structurée</h2>
+    </div>
+  </div>
+
+  <p>Avant d'analyser des chiffres, il faut comprendre la logique qui les produit. Un modèle économique décrit comment une organisation crée de la valeur, la délivre et la capture. La grille suivante permet une analyse structurée et reproductible.</p>
+
+  <div class="pillar-grid">
+    <div class="pillar p1">
+      <div class="p-num">01 / 05</div>
+      <div class="p-title">Sources de revenus</div>
+      <p>D'où vient l'argent ? Qui paie quoi, quand, selon quelle logique (transaction, abonnement, usage, licence) ?</p>
+    </div>
+    <div class="pillar p2">
+      <div class="p-num">02 / 05</div>
+      <div class="p-title">Structure de coûts</div>
+      <p>Quelles sont les charges principales ? Sont-elles fixes ou variables ? Quelle est leur part dans le CA ?</p>
+    </div>
+    <div class="pillar p3">
+      <div class="p-num">03 / 05</div>
+      <div class="p-title">Création de valeur</div>
+      <p>Quelle est la proposition de valeur ? Qu'est-ce qui justifie le prix demandé aux yeux du client ?</p>
+    </div>
+    <div class="pillar p4">
+      <div class="p-num">04 / 05</div>
+      <div class="p-title">Dépendances</div>
+      <p>Quelles ressources, partenaires ou infrastructures sont indispensables ? Quels sont les nœuds de fragilité ?</p>
+    </div>
+    <div class="pillar p5">
+      <div class="p-num">05 / 05</div>
+      <div class="p-title">Logique de rentabilité</div>
+      <p>Comment l'argent "rentre" par rapport aux ressources engagées ? À quel volume l'entreprise devient-elle viable ?</p>
+    </div>
+  </div>
+
+  <div class="divider"><span>Trois exemples analysés pas à pas</span></div>
+
+  <h3>Exemple 1 — Brasserie artisanale locale</h3>
+  <div class="ex-block">
+    <div class="ex-block-hd"><span>🍺 Analyse complète — Brasserie artisanale</span><span style="opacity:.7;font-size:.7rem">CA cible : 400 000 €/an</span></div>
+    <div class="ex-block-bd">
+      <p><strong>Sources de revenus :</strong> Vente en fûts (bars/restaurants, ~60%), en bouteilles (épiceries/en ligne, ~25%), visites et dégustations (~15%). La diversification réduit la dépendance à un canal unique.</p>
+      <p><strong>Structure de coûts :</strong> Variables : matières premières (malt, houblon, levures) ~18% CA, emballages ~8%, logistique ~4%. Fixes : loyer du local de production, salaires de 2 brasseurs, certifications, maintenance équipements. Semi-variables : énergie des cuves, frais commerciaux.</p>
+      <p><strong>Création de valeur :</strong> Ancrage local, recettes artisanales différenciées, transparence sur l'origine des ingrédients, relation directe avec les restaurateurs. La valeur ne repose pas sur un prix bas mais sur une identité forte.</p>
+      <p><strong>Dépendances critiques :</strong> Approvisionnement en houblon (marché international volatile), homologations sanitaires, circuits de distribution locaux, réputation individuelle des brasseurs.</p>
+      <p><strong>Logique de rentabilité :</strong> Coûts fixes élevés (investissement matériel, salaires). Le modèle devient viable à partir d'un seuil de volume. La diversification des canaux lisse les revenus mais complexifie la gestion logistique.</p>
+    </div>
+  </div>
+
+  <h3>Exemple 2 — Application SaaS de gestion comptable</h3>
+  <div class="ex-block">
+    <div class="ex-block-hd"><span>💻 Analyse complète — SaaS comptable</span><span style="opacity:.7;font-size:.7rem">Abonnement : 49 €/mois/entreprise</span></div>
+    <div class="ex-block-bd">
+      <p><strong>Sources de revenus :</strong> Abonnement mensuel ou annuel (principale, ~85%), modules premium optionnels (multi-devises, intégration paie), partenariats avec experts-comptables qui recommandent l'outil.</p>
+      <p><strong>Structure de coûts :</strong> Fixes dominants : développement et maintenance de la plateforme, équipe technique, hébergement cloud, support client. Variables faibles : coûts d'acquisition client (publicité, referral), coût marginal d'un abonné supplémentaire quasi nul.</p>
+      <p><strong>Création de valeur :</strong> Gain de temps (automatisation comptable), conformité légale garantie, interface simple pour non-comptables. Valeur principalement fonctionnelle et régulatoire.</p>
+      <p><strong>Dépendances :</strong> Réglementation fiscale (une évolution légale peut imposer de refaire des développements coûteux), API bancaires, taux de churn (proportion d'abonnés qui annulent chaque mois — à surveiller comme le lait sur le feu).</p>
+      <p><strong>Logique de rentabilité :</strong> Coût marginal quasi nul. La rentabilité dépend du ratio <em>LTV/CAC</em> : valeur totale générée par un client sur sa durée de vie (Life Time Value) divisée par le coût pour l'acquérir (Customer Acquisition Cost). Si LTV > 3 × CAC, le modèle est considéré sain.</p>
+    </div>
+  </div>
+
+  <h3>Exemple 3 — Cabinet de conseil en transition écologique</h3>
+  <div class="ex-block">
+    <div class="ex-block-hd"><span>🌿 Analyse complète — Conseil en transition</span><span style="opacity:.7;font-size:.7rem">TJM moyen : 1 200 €</span></div>
+    <div class="ex-block-bd">
+      <p><strong>Sources de revenus :</strong> Missions facturées au temps passé (TJM — taux journalier moyen), formations intra-entreprise (forfait journée), publications et rapports vendus à des collectivités.</p>
+      <p><strong>Structure de coûts :</strong> Variables : sous-traitance à des experts spécialisés, frais de déplacement. Fixes : salaires consultants permanents, loyer, outils, développement commercial.</p>
+      <p><strong>Création de valeur :</strong> Expertise rare, réseau sectoriel, capacité à naviguer des enjeux réglementaires complexes (CSRD, Taxonomie). Valeur liée aux individus — ce qui crée un risque de dépendance aux personnes clés.</p>
+      <p><strong>Dépendances critiques :</strong> Taux d'occupation des consultants (80% = viable, 50% = fragile), réputation et références clients, réglementation qui crée la demande (si elle s'allège, la demande recule).</p>
+      <p><strong>Logique de rentabilité :</strong> Le taux d'occupation est le levier central. Les coûts fixes (salaires) sont quasi-incompressibles à court terme. Si l'occupation baisse sous 65-70%, la rentabilité s'effondre. D'où l'intérêt des missions récurrentes (audit annuel, accompagnement pluriannuel).</p>
+    </div>
+  </div>
+
+  <div class="box box-reperes">
+    <div class="box-title">Repères critiques — Lire un modèle économique</div>
+    <div class="reperes-grid">
+      <div class="repere-card">
+        <div class="repere-label">Consensus académique</div>
+        <p>L'analyse par l'architecture de valeur (Porter, Osterwalder) est un outil établi. La distinction revenus / coûts / proposition de valeur est fondamentale en stratégie d'entreprise.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Pratiques dominantes</div>
+        <p>Les grilles d'analyse (Business Model Canvas) sont largement utilisées mais souvent de manière superficielle, sans analyse des dynamiques réelles de coûts ni des interdépendances.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Pratiques émergentes</div>
+        <p>Des grilles étendues intègrent les flux de matières, l'empreinte carbone, les dépendances aux ressources naturelles comme <em>inputs</em> du modèle économique (comptabilité élargie).</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Points de débat</div>
+        <p>La captation de valeur vs la création de valeur : certains modèles (plateformes, financiarisation) capturent plus de valeur qu'ils n'en créent. Mesurer la valeur "créée" reste un défi conceptuel et politique.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-ouverture">
+    <div class="box-title">Ouverture — Débat économique actuel</div>
+    <p><strong>Plateformes et captation de valeur.</strong> Les grandes plateformes (Amazon Marketplace, Uber, Airbnb) ont développé des modèles très profitables en faisant travailler des tiers tout en capturant une part importante de la valeur créée. Certains économistes qualifient ce phénomène de <em>rent extraction</em> (extraction de rente). La question de la répartition de la valeur entre la plateforme, ses "fournisseurs" et ses utilisateurs est au cœur de nombreux débats régulateurs (Digital Markets Act en Europe, statut des travailleurs de plateformes). Ce débat illustre que la profitabilité d'un modèle n'est pas la preuve de sa contribution économique et sociale nette.</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 2.1 — Identifier les sources de revenus <span class="badge badge-easy">Facile</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Pour chacune des activités suivantes, identifiez les sources de revenus et leur logique (transaction unique, récurrence, usage, licence) :</p>
+      <ul>
+        <li>Un musée municipal</li>
+        <li>Une application de méditation (type Headspace)</li>
+        <li>Un cabinet de kinésithérapie</li>
+        <li>Une ferme en AMAP (Association pour le Maintien d'une Agriculture Paysanne)</li>
+      </ul>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>Musée municipal :</strong> Entrées (transaction ou abonnement annuel), boutique et reproductions, location d'espaces pour événements, subventions publiques (source non marchande). Modèle hybride public-commercial.</p>
+        <p><strong>App méditation :</strong> Abonnement mensuel/annuel (récurrence), souvent freemium (accès limité gratuit + payant). Revenus récurrents et prévisibles. Coût marginal d'un utilisateur supplémentaire quasi nul.</p>
+        <p><strong>Cabinet kiné :</strong> Acte médical facturé à chaque séance (transaction). Remboursement Sécurité Sociale (tiers payant). Pas de récurrence garantie : la rentabilité dépend du taux de remplissage du planning.</p>
+        <p><strong>AMAP :</strong> Contrat saisonnier payé d'avance (6 mois ou 1 an). Le risque agricole (mauvaise récolte) est partagé avec les adhérents. Modèle de trésorerie favorable pour l'agriculteur, mais non indexé sur le volume réel produit.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 2.2 — Analyser un modèle de livraison zéro déchet <span class="badge badge-med">Intermédiaire</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Une entreprise de livraison de paniers repas "zéro déchet" propose un abonnement hebdomadaire à 65 €/semaine (panier pour 2 personnes). Ingrédients locaux à 60 km max. Livraison à vélo cargo dans un rayon de 20 km. Emballages consignés. Équipe : 1 gérant, 2 livreurs, 1 gestionnaire des commandes.</p>
+      <p><strong>Question :</strong> Appliquez la grille en 5 dimensions. Identifiez les forces et les vulnérabilités du modèle.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>Sources de revenus :</strong> Abonnement hebdomadaire — revenu récurrent et prévisible. Excellent pour la trésorerie (paiement en avance).</p>
+        <p><strong>Structure de coûts :</strong> Variables : coût des ingrédients (proportionnel au nombre de paniers), entretien vélos. Fixes : salaires des 4 personnes, local de stockage, système de gestion des consignes. Le modèle est intensif en main-d'œuvre.</p>
+        <p><strong>Création de valeur :</strong> Commodité + valeurs (local, zéro déchet) + qualité. La valeur perçue justifie le prix premium. Risque : si la qualité baisse, le churn augmente vite.</p>
+        <p><strong>Dépendances :</strong> Approvisionnement local (risque climatique), livreurs vélo (accidents, maladie), rayon géographique très limité (scalabilité contrainte).</p>
+        <p><strong>Logique de rentabilité :</strong> Seuil de rentabilité critique à couvrir les fixes. Au-delà, chaque panier supplémentaire génère une marge satisfaisante. La croissance est géographiquement limitée sans changer de modèle (second dépôt = duplication des fixes).</p>
+        <p><strong>Forces :</strong> Revenus prévisibles, fidélité client forte, différenciation claire. <strong>Vulnérabilités :</strong> Scalabilité limitée, sensibilité météo/santé, coûts de main-d'œuvre élevés.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 2.3 — Comparer deux modèles de distribution musicale <span class="badge badge-hard">Avancé</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Deux entreprises vendent de la musique en ligne : <strong>Modèle A</strong> — vente à l'unité (1,29 € le morceau, 9,99 € l'album). <strong>Modèle B</strong> — abonnement à 10,99 €/mois pour accès illimité au catalogue.</p>
+      <p><strong>Question :</strong> Pour chaque modèle, analysez la prévisibilité des revenus, la structure de coûts probable, les risques principaux, la logique de rentabilité, et les implications pour les artistes. Lequel est le plus "durable", et selon quels critères ?</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>Modèle A (transaction) :</strong> Revenus imprévisibles (dépendent des sorties). Coûts variables proportionnels aux ventes (droits reversés à chaque achat). Plus difficile à planifier. Rémunère les artistes à chaque vente — mais le marché a drastiquement réduit ces volumes avec l'essor du streaming.</p>
+        <p><strong>Modèle B (abonnement) :</strong> Revenus très prévisibles et récurrents. Coûts d'infrastructure fixes élevés. Droits versés aux ayants droit selon les écoutes (formules complexes). Coût marginal quasi nul. Risque : taux de churn mensuel.</p>
+        <p><strong>Enjeu pour les artistes :</strong> Le modèle par abonnement est vivement critiqué par de nombreux musiciens indépendants. La rémunération par écoute (0,003 à 0,005 €) est jugée insuffisante — un artiste doit totaliser ~250 000 écoutes pour gagner un SMIC mensuel. C'est un modèle économiquement performant pour la plateforme mais potentiellement destructeur pour la diversité créative.</p>
+        <p><strong>Durabilité :</strong> Économiquement, le modèle B est plus stable. Mais sa durabilité au sens large dépend de sa capacité à financer une création musicale diversifiée. Un écosystème créatif appauvri dégrade à terme le produit. C'est une limite systémique souvent ignorée par l'analyse financière standard.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 3 — COMPRENDRE LES COÛTS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="couts">
+  <div class="sec-header">
+    <div class="sec-num">03</div>
+    <div class="sec-tw">
+      <div class="sec-tag">Comprendre les coûts — 1 heure</div>
+      <h2>Anatomie et logique des charges</h2>
+    </div>
+  </div>
+
+  <p>Les coûts sont le revers de la médaille des revenus. Les comprendre, c'est comprendre le moteur économique d'une entreprise. Nous allons aborder leur classification, leurs implications stratégiques, et les pièges à éviter.</p>
+
+  <h3>A. Coûts fixes, variables et semi-variables</h3>
+
+  <div class="cost-cards">
+    <div class="cost-card cost-fix">
+      <div class="cc-label">Catégorie 1</div>
+      <div class="cc-title">Coûts fixes</div>
+      <div class="cc-def">Charges qui <strong>ne varient pas</strong> avec le niveau d'activité, à court terme. Elles sont dues quel que soit le volume produit ou vendu.</div>
+      <ul class="cc-ex">
+        <li>Loyer d'un local commercial</li>
+        <li>Salaires des employés permanents</li>
+        <li>Abonnements logiciels annuels</li>
+        <li>Assurances professionnelles</li>
+        <li>Dotations aux amortissements</li>
+        <li>Intérêts d'emprunts bancaires</li>
+      </ul>
+    </div>
+    <div class="cost-card cost-var">
+      <div class="cc-label">Catégorie 2</div>
+      <div class="cc-title">Coûts variables</div>
+      <div class="cc-def">Charges qui <strong>varient proportionnellement</strong> avec l'activité. Elles augmentent quand on produit plus, diminuent quand on produit moins.</div>
+      <ul class="cc-ex">
+        <li>Matières premières et composants</li>
+        <li>Emballages et conditionnement</li>
+        <li>Commissions sur ventes</li>
+        <li>Frais de livraison unitaires</li>
+        <li>Droits d'auteur à l'acte</li>
+        <li>Énergie directement liée à la production</li>
+      </ul>
+    </div>
+    <div class="cost-card cost-semi">
+      <div class="cc-label">Catégorie 3</div>
+      <div class="cc-title">Coûts semi-variables</div>
+      <div class="cc-def">Charges comportant <strong>une part fixe et une part variable</strong>. Elles évoluent avec l'activité, mais pas de manière parfaitement proportionnelle.</div>
+      <ul class="cc-ex">
+        <li>Facture d'électricité (abonnement + conso)</li>
+        <li>Téléphonie (forfait + dépassements)</li>
+        <li>Maintenance (contrat de base + interventions)</li>
+        <li>Rémunération des commerciaux (fixe + variable)</li>
+        <li>Intérim sur activité saisonnière</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box box-vigilance">
+    <div class="box-title">Point de vigilance — La relativité du classement</div>
+    <p><strong>Le classement d'un coût dépend de l'horizon temporel.</strong> Un salaire est fixe à court terme (le contrat existe), mais variable à long terme (on peut recruter ou licencier). Un loyer est fixe pendant la durée du bail, mais peut changer à la renégociation. Il faut toujours préciser <em>sur quel horizon temporel</em> on raisonne. Cette précision change radicalement les décisions stratégiques.</p>
+    <p style="margin-top:.7rem">Attention aussi aux <strong>coûts fixes "par palier"</strong> : certains coûts restent fixes jusqu'à un certain volume, puis "sautent" brutalement (ex : on loue un second entrepôt au-delà d'une certaine capacité). Ce n'est ni vraiment fixe, ni vraiment variable.</p>
+  </div>
+
+  <h4>Les pièges fréquents</h4>
+  <ul>
+    <li><strong>Confondre coût fixe et coût inévitable :</strong> un coût fixe peut être supprimé (résiliation d'un bail). Il ne l'est simplement pas à court terme.</li>
+    <li><strong>Oublier les coûts cachés :</strong> coordination, qualité, formation, rotation du personnel — souvent sous-estimés car difficiles à mesurer.</li>
+    <li><strong>Surestimer la variabilité à la baisse :</strong> quand l'activité recule, les coûts fixes résistent (rigidités contractuelles, coûts de licenciement).</li>
+    <li><strong>Ignorer les effets de palier :</strong> une légère croissance peut déclencher un investissement important (nouveau local, nouvelle machine).</li>
+  </ul>
+
+  <h3>B. Structure de coûts et implications stratégiques</h3>
+  <p>La répartition entre coûts fixes et variables n'est pas neutre. Elle détermine plusieurs dimensions stratégiques fondamentales.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Forte proportion de fixes</th>
+          <th>Forte proportion de variables</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Scalabilité</strong></td>
+          <td>Élevée : une fois les fixes couverts, chaque unité génère une forte marge incrémentale</td>
+          <td>Faible : les coûts progressent avec le volume, la marge unitaire reste constante</td>
+        </tr>
+        <tr>
+          <td><strong>Risque</strong></td>
+          <td>Élevé en cas de baisse d'activité : les fixes restent dus même sans revenus</td>
+          <td>Moindre : les coûts diminuent automatiquement avec l'activité</td>
+        </tr>
+        <tr>
+          <td><strong>Flexibilité</strong></td>
+          <td>Faible à court terme : difficile de réduire rapidement</td>
+          <td>Forte : les achats s'adaptent au volume réel</td>
+        </tr>
+        <tr>
+          <td><strong>Intensité capitalistique</strong></td>
+          <td>Souvent élevée (machines, équipements, locaux)</td>
+          <td>Souvent faible (modèles "asset-light")</td>
+        </tr>
+        <tr>
+          <td><strong>Exemples</strong></td>
+          <td>Usines, hôtels, compagnies aériennes, SaaS</td>
+          <td>Trading, conseil à la mission, e-commerce dropshipping</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-lecture">
+    <div class="box-title">Lecture économique — L'effet de levier opérationnel</div>
+    <p>Une structure à coûts fixes élevés crée un <strong>effet de levier opérationnel</strong> : lorsque le CA augmente, les résultats progressent encore plus vite (les fixes sont déjà couverts). À l'inverse, une baisse de CA provoque une détérioration amplifiée du résultat.</p>
+    <div class="formula">Levier opérationnel = Marge sur coûts variables / Résultat d'exploitation
+
+Exemple : Si MCV = 400 K€ et REX = 100 K€ → Levier = 4
+→ Une hausse de CA de 10% → hausse du REX de 40%
+→ Une baisse de CA de 10% → baisse du REX de 40%</div>
+    <p>C'est pourquoi les industries à forte intensité capitalistique (aérien, sidérurgie) sont très cycliques : elles gagnent énormément en haut de cycle et perdent massivement en bas.</p>
+  </div>
+
+  <div class="box box-reperes">
+    <div class="box-title">Repères critiques — La structure de coûts comme choix politique</div>
+    <div class="reperes-grid">
+      <div class="repere-card">
+        <div class="repere-label">Consensus académique</div>
+        <p>La distinction CF/CV est fondamentale en gestion. Elle conditionne l'analyse du seuil de rentabilité et toutes les décisions d'exploitation.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Pratiques dominantes</div>
+        <p>Tendance à l'externalisation et à la variabilisation des coûts ("asset-light") pour réduire le risque financier — développement du travail indépendant et de la sous-traitance.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Pratiques émergentes</div>
+        <p>Questionnement de l'externalisation systématique au nom de la résilience des chaînes d'approvisionnement. Retour en interne de certaines fonctions stratégiques ("insourcing").</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Points de débat</div>
+        <p>La variabilisation des coûts transfère le risque économique sur les individus les plus vulnérables (travailleurs précaires, sous-traitants fragiles). Efficace financièrement ? Acceptable socialement ? Pertinent écologiquement ?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-ouverture">
+    <div class="box-title">Ouverture — Débat économique actuel</div>
+    <p><strong>Automatisation et transformation de la structure de coûts.</strong> L'automatisation (robotique, IA générative) transforme massivement la structure de coûts des entreprises : des coûts variables humains (salaires) sont remplacés par des coûts fixes technologiques (machines, licences). Cela crée un levier opérationnel plus fort et une plus grande sensibilité aux crises, mais aussi une réduction structurelle du recours au travail humain. Les économistes débattent des effets nets : gains de productivité et baisse des prix d'un côté, concentration des gains et transformation des emplois de l'autre. La question de la redistribution de ces gains de productivité reste entière — et politique.</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 3.1 — Classer et calculer <span class="badge badge-easy">Facile</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Une PME de fabrication de mobilier artisanal présente les charges suivantes pour un mois (production de 50 meubles) :</p>
+      <ul>
+        <li>Bois et matières premières : 12 500 €</li>
+        <li>Loyer de l'atelier : 3 200 €</li>
+        <li>Salaires des ébénistes (2 personnes) : 6 800 €</li>
+        <li>Vernis, colles, quincaillerie : 1 250 €</li>
+        <li>Électricité (abonnement + conso) : 800 €</li>
+        <li>Assurance : 450 €</li>
+        <li>Logiciel de gestion : 120 €</li>
+      </ul>
+      <p><strong>Questions :</strong> (a) Classez chaque charge. (b) Calculez les totaux par catégorie. (c) Si la production passe à 70 meubles, estimez les nouvelles charges totales.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>(a) Classement :</strong> Variables : Bois/matières (12 500 €), vernis/colles/quincaillerie (1 250 €). Fixes : Loyer (3 200 €), salaires (6 800 €), assurance (450 €), logiciel (120 €). Semi-variables : Électricité — environ 300 € fixe + 500 € variable (800 €).</p>
+        <p><strong>(b) Totaux :</strong> Fixes : 10 570 € | Variables : 13 750 € | Semi-variables : 800 € | Total : 25 120 €</p>
+        <p><strong>(c) À 70 meubles (+40%) :</strong> Coût variable unitaire : 13 750 / 50 = 275 €/meuble → 275 × 70 = 19 250 €. Part variable électricité : 500 × (70/50) = 700 € + 300 € fixe = 1 000 €. Fixes restent à 10 570 €. <strong>Total estimé : 30 820 €</strong> (+22,7% pour +40% de volume — l'effet des fixes réduit l'augmentation proportionnelle).</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 3.2 — Seuil de rentabilité hôtelier <span class="badge badge-med">Intermédiaire</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Deux hôtels (100 chambres, prix moyen 120 €/nuit) :</p>
+      <ul>
+        <li><strong>Hôtel A :</strong> Propriétaire, personnel en CDI. Coûts fixes : 800 000 €/an. Coûts variables : 25 €/nuit-chambre.</li>
+        <li><strong>Hôtel B :</strong> Locataire, recours à l'intérim. Coûts fixes : 400 000 €/an. Coûts variables : 55 €/nuit-chambre.</li>
+      </ul>
+      <p><strong>Questions :</strong> (a) Calculez le seuil de rentabilité de chacun. (b) Comparez les résultats à 40% et 90% de taux d'occupation. (c) Lequel est le plus "sûr" ? Cela dépend-il du contexte ?</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>Marge sur coût variable (MCV) :</strong> Hôtel A : 120 - 25 = 95 €/nuit. Hôtel B : 120 - 55 = 65 €/nuit.</p>
+        <p><strong>(a) Seuil de rentabilité</strong> = Coûts fixes / MCV :<br>A : 800 000 / 95 = <strong>8 421 nuits</strong>. B : 400 000 / 65 = <strong>6 154 nuits</strong>.</p>
+        <p><strong>(b) À 40% d'occupation :</strong> 100 ch × 365 × 0,40 = 14 600 nuits/an.<br>A : 14 600 × 95 − 800 000 = <strong>+587 000 €</strong>. B : 14 600 × 65 − 400 000 = <strong>+549 000 €</strong>.<br><strong>À 90% :</strong> 32 850 nuits. A : 32 850 × 95 − 800 000 = <strong>+2 320 750 €</strong>. B : 32 850 × 65 − 400 000 = <strong>+1 735 250 €</strong>.</p>
+        <p><strong>(c) Conclusion :</strong> L'hôtel A génère de meilleurs résultats à tous les niveaux d'occupation grâce à sa MCV supérieure. En cas de crise majeure (occupation quasi nulle, type COVID), A accumule des pertes plus vite en valeur absolue (ses fixes sont plus élevés). L'hôtel B serait préférable dans un contexte d'activité très incertaine. Le "meilleur" modèle dépend du contexte sectoriel et de la tolérance au risque.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 3.3 — Décision d'externalisation logistique <span class="badge badge-hard">Avancé</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Une coopérative de maraîchage envisage d'externaliser sa logistique (actuellement 2 camionnettes en propre + 1 salarié chauffeur). Offre d'un prestataire : 3,50 €/colis. Volume moyen : 800 colis/mois.</p>
+      <p>Coûts internes : salaire chauffeur 2 800 €/mois, amortissement camionnettes 700 €, carburant 650 €, assurance 300 €, entretien 200 €.</p>
+      <p><strong>Questions :</strong> (a) Coût actuel par colis. (b) Point d'indifférence volume. (c) Facteurs non financiers à intégrer.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>(a) Coût interne total :</strong> 2 800 + 700 + 650 + 300 + 200 = 4 650 €/mois. Coût unitaire : 4 650 / 800 = <strong>5,81 €/colis</strong>. L'externalisation (3,50 €) est moins chère : économie de 2,31 €/colis × 800 = 1 848 €/mois.</p>
+        <p><strong>(b) Point d'indifférence :</strong> 4 650 = 3,50 × volume → volume = 4 650 / 3,50 = <strong>1 329 colis/mois</strong>. Au-delà de 1 329 colis, la logistique interne devient plus économique (les fixes se diluent).</p>
+        <p><strong>(c) Facteurs non financiers :</strong> Contrôle qualité de livraison (produits frais fragiles), relation directe avec les clients (valeur coopérative), dépendance à un prestataire externe (risque de rupture ou hausse tarifaire), impact sur l'emploi du chauffeur actuel (cohérence avec les valeurs), empreinte carbone comparative, perte de compétence interne en logistique réfrigérée. La décision purement financière est rarement suffisante.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 4 — COMPTE DE RÉSULTAT -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="cr">
+  <div class="sec-header">
+    <div class="sec-num">04</div>
+    <div class="sec-tw">
+      <div class="sec-tag">Compte de résultat — 45 min</div>
+      <h2>Du chiffre d'affaires au résultat net</h2>
+    </div>
+  </div>
+
+  <p>Le compte de résultat est le document de synthèse qui recense l'ensemble des <strong>produits</strong> (revenus générés) et des <strong>charges</strong> (coûts engagés) d'une entreprise sur une période donnée, généralement l'année. Il répond à une question simple : <strong>l'entreprise a-t-elle gagné ou perdu de l'argent ?</strong></p>
+
+  <div class="box box-retenir">
+    <div class="box-title">À retenir — La logique en cascade</div>
+    <div class="formula">Chiffre d'affaires (CA)
+  − Coût des marchandises vendues / Coût de production
+= MARGE BRUTE
+  − Charges externes (loyer, sous-traitance, énergie…)
+  − Charges de personnel
+  − Dotations aux amortissements
+= RÉSULTAT D'EXPLOITATION (REX / EBIT)
+  +/− Résultat financier (intérêts)
+= RÉSULTAT COURANT AVANT IMPÔTS
+  +/− Résultat exceptionnel
+  − Impôt sur les bénéfices (IS)
+= RÉSULTAT NET</div>
+  </div>
+
+  <h3>Explication ligne par ligne</h3>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-title">Chiffre d'affaires (CA)</div>
+      <p>Total des ventes de biens ou services sur la période. Toujours <strong>hors taxes</strong> (TVA non incluse — elle appartient à l'État, pas à l'entreprise). Point de départ de tout le raisonnement.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">Coût des marchandises vendues / Coût de production</div>
+      <p>Coût directement lié aux produits vendus : achats de matières premières, de marchandises revendues, de composants. C'est le noyau du coût variable. Déduit du CA, il donne la marge brute.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">Charges externes</div>
+      <p>Services achetés à l'extérieur : loyers, honoraires (comptable, avocat), sous-traitance, communication, assurances, frais de déplacement, abonnements téléphonie/logiciels. En France, ce poste est aussi appelé "services extérieurs".</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">Charges de personnel</div>
+      <p>Salaires bruts + cotisations patronales. En France, le <em>coût employeur</em> est en moyenne 1,4 à 1,6 fois le salaire net reçu par l'employé. Pour une entreprise de services, c'est souvent le poste le plus lourd.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">Dotations aux amortissements</div>
+      <p>Charge calculée — non décaissée — qui traduit l'usure dans le temps des investissements physiques (machines, véhicules, mobilier, équipements). Exemple : une machine à 60 000 € amortie sur 5 ans → 12 000 €/an de charge. C'est une convention comptable, pas un flux de trésorerie.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">Résultat d'exploitation (REX ou EBIT)</div>
+      <p>Ce que génère l'activité principale <em>avant</em> de tenir compte de la structure financière (dettes) et des éléments exceptionnels. C'est <strong>l'indicateur clé de la performance opérationnelle</strong>. Deux entreprises du même secteur peuvent se comparer sur ce niveau.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">Résultat financier</div>
+      <p>Différence entre produits financiers (intérêts reçus, dividendes d'autres entreprises) et charges financières (intérêts d'emprunts). Il traduit l'effet de l'endettement. Une entreprise très endettée peut avoir un bon REX mais un résultat courant faible à cause des intérêts.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">Résultat exceptionnel</div>
+      <p>Éléments non récurrents : plus-value de cession d'un actif, provision exceptionnelle, pénalité dans un litige. Important : il faut le distinguer du résultat courant pour analyser la "vraie" performance normale de l'entreprise.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">Impôt sur les bénéfices (IS)</div>
+      <p>En France, taux normal de 25% (taux réduit de 15% pour les PME sur les premiers 42 500 € de bénéfice). Le résultat fiscal peut différer du résultat comptable pour diverses raisons techniques.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-title">Résultat net</div>
+      <p>Ce qui reste après tout. Positif : bénéfice. Négatif : perte. Il sera affecté aux réserves ou distribué en dividendes. <em>Attention :</em> le résultat net est souvent le moins pertinent pour analyser la performance opérationnelle d'une entreprise (il peut être biaisé par le financier et l'exceptionnel).</p>
+    </div>
+  </div>
+
+  <div class="divider"><span>Exemple chiffré complet — Studio Forma</span></div>
+
+  <h3>Compte de résultat de Studio Forma</h3>
+  <p>Studio Forma est une agence de design graphique et de communication, créée il y a 3 ans. Elle emploie 3 salariés permanents et fait appel à des prestataires selon les projets. Voici son compte de résultat pour l'exercice N.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Poste</th><th>Détail</th><th style="text-align:right">Montant (€)</th></tr>
+      </thead>
+      <tbody>
+        <tr style="background:var(--ink);color:var(--parchment)">
+          <td colspan="2"><strong>CHIFFRE D'AFFAIRES</strong></td>
+          <td style="text-align:right;font-family:var(--font-m)"><strong>420 000</strong></td>
+        </tr>
+        <tr>
+          <td colspan="3" style="padding:.4rem .9rem;font-size:.75rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em">Charges d'exploitation</td>
+        </tr>
+        <tr>
+          <td>Achats de fournitures et licences</td>
+          <td style="font-size:.82rem;color:var(--ink-muted)">Logiciels Adobe, matériels, impression</td>
+          <td style="text-align:right;font-family:var(--font-m);color:var(--ruby)">− 28 000</td>
+        </tr>
+        <tr>
+          <td>Charges externes</td>
+          <td style="font-size:.82rem;color:var(--ink-muted)">Loyer 12 000, sous-traitance graphistes 35 000, compta 4 000, téléphonie 2 000</td>
+          <td style="text-align:right;font-family:var(--font-m);color:var(--ruby)">− 53 000</td>
+        </tr>
+        <tr>
+          <td>Charges de personnel</td>
+          <td style="font-size:.82rem;color:var(--ink-muted)">3 salariés (coût employeur total)</td>
+          <td style="text-align:right;font-family:var(--font-m);color:var(--ruby)">− 168 000</td>
+        </tr>
+        <tr>
+          <td>Dotations aux amortissements</td>
+          <td style="font-size:.82rem;color:var(--ink-muted)">Matériel informatique et mobilier</td>
+          <td style="text-align:right;font-family:var(--font-m);color:var(--ruby)">− 12 000</td>
+        </tr>
+        <tr style="background:#f0f0e8">
+          <td colspan="2"><strong>RÉSULTAT D'EXPLOITATION (REX)</strong></td>
+          <td style="text-align:right;font-family:var(--font-m);font-weight:600;color:var(--accent)"><strong>159 000</strong></td>
+        </tr>
+        <tr>
+          <td>Résultat financier</td>
+          <td style="font-size:.82rem;color:var(--ink-muted)">Intérêts emprunt mobilier</td>
+          <td style="text-align:right;font-family:var(--font-m);color:var(--ruby)">− 3 200</td>
+        </tr>
+        <tr style="background:#f0f0e8">
+          <td colspan="2"><strong>Résultat courant avant impôts</strong></td>
+          <td style="text-align:right;font-family:var(--font-m);font-weight:600">155 800</td>
+        </tr>
+        <tr>
+          <td>Résultat exceptionnel</td>
+          <td style="font-size:.82rem;color:var(--ink-muted)">Cession d'une ancienne imprimante</td>
+          <td style="text-align:right;font-family:var(--font-m)">+ 800</td>
+        </tr>
+        <tr>
+          <td>Impôt sur les bénéfices</td>
+          <td style="font-size:.82rem;color:var(--ink-muted)">IS (taux effectif ~20% après abattements)</td>
+          <td style="text-align:right;font-family:var(--font-m);color:var(--ruby)">− 31 320</td>
+        </tr>
+        <tr style="background:var(--ink);color:var(--parchment)">
+          <td colspan="2"><strong>RÉSULTAT NET</strong></td>
+          <td style="text-align:right;font-family:var(--font-m);font-weight:700;color:#a8e060"><strong>125 280</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-exemple">
+    <div class="box-title">Exemple — Interpréter ce compte de résultat</div>
+    <p><strong>Marge brute :</strong> 420 000 − 28 000 = 392 000 € soit 93,3% du CA. Très élevée : Studio Forma est une agence de services — peu d'achats directs. Normal pour ce secteur.</p>
+    <p><strong>REX de 159 000 € soit 37,9% du CA.</strong> C'est une marge d'exploitation solide pour une agence de taille modeste. Le plus gros poste de charges est le personnel (40% du CA).</p>
+    <p><strong>Résultat net de 125 280 €</strong> : la société est profitablement rentable. Ce bénéfice pourra être mis en réserves (pour financer des investissements futurs) ou distribué en dividendes aux associés.</p>
+    <p><strong>Ce qu'on ne voit pas ici :</strong> la trésorerie disponible (un bénéfice comptable ne signifie pas qu'il y a du cash en banque), les créances clients non encore encaissées, et les investissements réalisés dans l'année.</p>
+  </div>
+
+  <div class="box box-reperes">
+    <div class="box-title">Repères critiques — Les limites du compte de résultat</div>
+    <div class="reperes-grid">
+      <div class="repere-card">
+        <div class="repere-label">Consensus académique</div>
+        <p>Le compte de résultat est un document légalement obligatoire et normalisé. Il mesure la performance économique sur une période. Sa lecture est indispensable.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Pratiques dominantes</div>
+        <p>Les investisseurs et analystes se focalisent souvent sur l'EBITDA et le résultat net. Ces indicateurs sont parfois "arrangés" via des choix comptables (amortissements, provisions).</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Pratiques émergentes</div>
+        <p>Développement de comptes de résultat intégrés incluant des indicateurs extra-financiers (carbone, social) en parallèle des données financières classiques.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Points de débat</div>
+        <p>Le compte de résultat ne "voit" pas les externalités (pollution non payée, épuisement de ressources communes, effets sur la santé). Ce qu'il ne mesure pas n'existe pas pour la décision — ce qui oriente systématiquement les choix.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-ouverture">
+    <div class="box-title">Ouverture — Débat économique actuel</div>
+    <p><strong>Inflation et marges : qui profite de la hausse des prix ?</strong> Depuis 2021-2022, le débat sur la "greedflation" (inflation par les marges, ou inflation des profits) a occupé économistes et régulateurs. Certaines études (BCE, Banque de France) ont montré que dans certains secteurs, les entreprises ont profité de la période inflationniste pour augmenter leurs marges au-delà de la simple répercussion des hausses de coûts. Le compte de résultat est l'outil qui permet de distinguer hausse de CA due au volume, hausse due au prix, et évolution des marges. Sans cet outil, le débat public sur la répartition de la valeur reste largement dans l'obscurité.</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 4.1 — Reconstituer le résultat d'exploitation <span class="badge badge-easy">Facile</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Une librairie indépendante présente les données suivantes pour son exercice annuel :</p>
+      <ul>
+        <li>Ventes de livres : 280 000 €</li>
+        <li>Achats de livres (coût d'achat) : 182 000 €</li>
+        <li>Loyer : 24 000 €</li>
+        <li>Salaires (2 libraires à mi-temps) : 38 000 €</li>
+        <li>Électricité, chauffage : 4 200 €</li>
+        <li>Abonnements et logiciels : 1 800 €</li>
+        <li>Amortissements (mobilier, caisse) : 3 000 €</li>
+      </ul>
+      <p><strong>Questions :</strong> (a) Calculez la marge brute et son taux. (b) Calculez le résultat d'exploitation. (c) Ce modèle vous semble-t-il viable ? Identifiez un risque et un levier d'amélioration.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>(a) Marge brute :</strong> 280 000 − 182 000 = <strong>98 000 €</strong>, soit 35% du CA. Note : dans le commerce du livre, la marge brute est encadrée par la loi Lang (prix fixe du livre). Les libraires achètent avec une remise de 30-40% selon les éditeurs. Ce taux est donc cohérent.</p>
+        <p><strong>(b) Résultat d'exploitation :</strong> 98 000 − 24 000 − 38 000 − 4 200 − 1 800 − 3 000 = <strong>27 000 €</strong>, soit 9,6% de marge d'exploitation. Modeste mais positif.</p>
+        <p><strong>(c) Viabilité :</strong> Viable mais fragile. Un risque : la baisse de fréquentation (concurrence en ligne, e-books). Un levier : développer des activités connexes (ateliers, café littéraire, événements) qui augmentent le CA sans augmenter les achats de livres au prorata — améliorant la marge globale.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 4.2 — Comparer deux exercices <span class="badge badge-med">Intermédiaire</span></div>
+    </div>
+    <div class="ex-body">
+      <p>La même librairie de l'exercice 4.1 présente l'année suivante :</p>
+      <ul>
+        <li>CA : 305 000 € (+8,9%)</li>
+        <li>Achats de livres : 202 000 €</li>
+        <li>Loyer : 24 000 € (inchangé)</li>
+        <li>Salaires : 52 000 € (recrutement d'un tiers temps)</li>
+        <li>Électricité : 5 100 €</li>
+        <li>Abonnements/logiciels : 2 400 €</li>
+        <li>Amortissements : 3 200 €</li>
+      </ul>
+      <p><strong>Question :</strong> Le CA a augmenté. Le résultat d'exploitation a-t-il progressé ? Calculez et commentez.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>Marge brute N+1 :</strong> 305 000 − 202 000 = 103 000 € (33,8% du CA vs 35% l'année précédente : légère dégradation du taux — achats plus chers ou mix produit différent).</p>
+        <p><strong>REX N+1 :</strong> 103 000 − 24 000 − 52 000 − 5 100 − 2 400 − 3 200 = <strong>16 300 €</strong>, soit 5,3% du CA.</p>
+        <p><strong>Comparatif :</strong> Le CA progresse de +8,9% mais le REX baisse de 27 000 € à 16 300 € (-39,6%) ! Le recrutement (+14 000 € de charges) n'a pas été compensé par la croissance du CA. La librairie gagne moins d'argent malgré plus de ventes. C'est l'illustration parfaite du piège de la croissance non maîtrisée.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 4.3 — Construire un compte de résultat prévisionnel <span class="badge badge-hard">Avancé</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Vous lancez une activité de formation en présentiel sur la transition écologique pour les entreprises. Prix d'une formation : 2 400 € (groupe de 10 à 15 personnes). Vous êtes seul formateur pour l'instant. Vous avez identifié les éléments suivants :</p>
+      <ul>
+        <li>Nombre de formations visées : 2/mois → 24/an</li>
+        <li>Coût de création des supports par formation : 200 € (amortis sur 3 ans)</li>
+        <li>Coût de location de salle par formation : 300 €</li>
+        <li>Frais de déplacement par formation : 80 €</li>
+        <li>Votre statut : indépendant (pas de salaire, mais un prélèvement sur le résultat)</li>
+        <li>Comptabilité externalisée : 1 800 €/an</li>
+        <li>Plateforme de réservation/site : 600 €/an</li>
+        <li>Assurance RC Pro : 900 €/an</li>
+        <li>Abonnements divers (Zoom, outils) : 480 €/an</li>
+      </ul>
+      <p><strong>Questions :</strong> (a) Construisez le compte de résultat prévisionnel. (b) Quel est le seuil de rentabilité en nombre de formations ? (c) Quels sont les risques et les leviers pour améliorer la rentabilité ?</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>(a) CA :</strong> 24 × 2 400 = 57 600 €</p>
+        <p><strong>Coûts variables par formation :</strong> Location salle 300 + déplacement 80 = 380 € → 24 × 380 = 9 120 €</p>
+        <p><strong>Dotations amortissements supports :</strong> 24 × 200 / 3 = 1 600 €/an</p>
+        <p><strong>Charges fixes :</strong> Compta 1 800 + plateforme 600 + assurance 900 + abonnements 480 = 3 780 €</p>
+        <p><strong>Résultat d'exploitation :</strong> 57 600 − 9 120 − 1 600 − 3 780 = <strong>43 100 €</strong></p>
+        <p><em>Note :</em> Ce REX représente votre "rémunération" + la capacité d'investissement. En indépendant, vous payerez des cotisations sociales sur ce montant (environ 40-45%), laissant ~24 000-26 000 € de revenu net avant impôt.</p>
+        <p><strong>(b) Seuil de rentabilité :</strong> Coûts fixes = 3 780 €. MCV par formation = 2 400 − 380 = 2 020 €. Seuil = 3 780 / 2 020 ≈ <strong>2 formations seulement</strong>. Le modèle est rapidement viable. Mais attention : ce calcul exclut votre rémunération, qui n'est pas une "charge" au sens comptable mais est économiquement essentielle.</p>
+        <p><strong>(c) Risques :</strong> Faible taux de remplissage (annulations, difficulté à attirer des clients), concurrence des formations en ligne moins chères, dépendance à votre santé (si vous ne pouvez pas animer, aucun CA). <strong>Leviers :</strong> Créer des contenus en ligne réutilisables (réduire le coût marginal), proposer des programmes multi-sessions (récurrence), travailler avec des organismes de formation pour accéder au CPF (financement public), facturer à des prix différenciés selon la taille des entreprises.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 5 — SOLDES INTERMÉDIAIRES DE GESTION -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="sig">
+  <div class="sec-header">
+    <div class="sec-num">05</div>
+    <div class="sec-tw">
+      <div class="sec-tag">Soldes intermédiaires de gestion — 45 min</div>
+      <h2>Lire la performance en profondeur</h2>
+    </div>
+  </div>
+
+  <p>Le résultat net seul dit peu de choses. Les <strong>soldes intermédiaires de gestion (SIG)</strong> décomposent le compte de résultat en étapes successives, chacune révélant une facette spécifique de la performance. Ils permettent de comprendre <em>d'où</em> vient un résultat, pas seulement <em>quel</em> il est.</p>
+
+  <h3>1. La Marge Brute</h3>
+  <div class="formula">Marge Brute = CA − Coût des marchandises vendues (ou coût de production)</div>
+  <p><strong>Ce qu'elle mesure :</strong> La richesse générée par l'activité commerciale ou productive pure, avant de payer les frais de fonctionnement. Elle varie fortement selon les secteurs : 80-95% pour les services purs, 20-40% pour le commerce de détail, 5-15% pour la grande distribution.</p>
+  <p><strong>Interprétation :</strong> Un taux de marge brute qui baisse d'une année à l'autre peut signifier une hausse des coûts d'achat non répercutée sur les prix, ou un mix de produits qui évolue vers du moins rentable.</p>
+  <p><strong>Limites :</strong> La définition exacte du "coût des marchandises vendues" varie selon les entreprises et les normes. Les comparaisons intersectorielles sont peu pertinentes.</p>
+
+  <h3>2. La Valeur Ajoutée (VA)</h3>
+  <div class="formula">Valeur Ajoutée = Marge Brute − Charges externes (services achetés à des tiers)</div>
+  <p><strong>Ce qu'elle mesure :</strong> La richesse <em>créée par l'entreprise elle-même</em>, par opposition à ce qu'elle achète à l'extérieur. C'est le concept central de la contribution d'une entreprise à l'économie nationale (le PIB est la somme des valeurs ajoutées).</p>
+  <p><strong>Interprétation :</strong> Une entreprise qui externalise beaucoup (sous-traitance) a une VA faible. Une entreprise qui intègre verticalement sa production a une VA élevée. Ce n'est ni bon ni mauvais en soi — c'est un choix stratégique.</p>
+  <p><strong>Limites :</strong> La VA ne dit rien sur la manière dont elle est répartie (entre travail, capital et État), ni sur les ressources naturelles "gratuites" consommées pour la produire.</p>
+
+  <h3>3. L'EBE et l'EBITDA</h3>
+  <div class="formula">EBE (Excédent Brut d'Exploitation) = VA − Charges de personnel − Impôts et taxes
+EBITDA ≈ EBE (terminologie anglo-saxonne, légèrement différente)</div>
+  <p><strong>Ce qu'il mesure :</strong> La capacité de l'entreprise à générer des flux de trésorerie à partir de son activité d'exploitation, <em>avant</em> amortissements, impôts sur les bénéfices, et résultat financier. C'est l'indicateur préféré des analystes et investisseurs pour évaluer la performance opérationnelle "pure".</p>
+  <p><strong>Interprétation :</strong> Un EBITDA positif signifie que l'activité génère de la trésorerie. Une entreprise peut avoir un résultat net négatif mais un EBITDA positif (si elle a beaucoup d'amortissements ou d'intérêts). C'est souvent le cas des startups en phase de croissance.</p>
+  <p><strong>Limites :</strong> L'EBITDA peut être manipulé ou "habillé" par des choix comptables. Il ne tient pas compte du besoin en investissements nécessaires pour maintenir l'activité (<em>maintenance capex</em>). En 2022, Berkshire Hathaway (Warren Buffett) a qualifié l'EBITDA d'"obscénité" comptable : il fait disparaître les amortissements comme si les investissements n'avaient pas de coût réel.</p>
+
+  <h3>4. Le Résultat d'Exploitation (REX / EBIT)</h3>
+  <div class="formula">Résultat d'Exploitation = EBE − Dotations aux amortissements et provisions</div>
+  <p><strong>Ce qu'il mesure :</strong> La performance opérationnelle en tenant compte de l'usure des actifs. Il permet de comparer deux entreprises qui ont des niveaux d'investissement différents.</p>
+  <p><strong>Interprétation :</strong> C'est le solde le plus pertinent pour comparer des entreprises entre elles (il exclut l'effet de la structure financière — dette — et les éléments exceptionnels). Un REX positif signifie que l'activité est autonome financièrement.</p>
+  <p><strong>Limites :</strong> Ne prend pas en compte les investissements nécessaires à la croissance future. Ne dit rien sur la trésorerie réellement disponible.</p>
+
+  <h3>5. Le Résultat Net (avec prudence)</h3>
+  <div class="formula">Résultat Net = Résultat d'exploitation +/− Résultat financier +/− Résultat exceptionnel − Impôt sur les bénéfices</div>
+  <p><strong>Ce qu'il mesure :</strong> Le "bas de page" — ce qui reste une fois tout payé. Légalement obligatoire et encadré.</p>
+  <p><strong>Prudence :</strong> Le résultat net est le plus facile à "optimiser" par des choix comptables et fiscaux. Il peut être négatif alors que l'activité est saine (forte dette, cession d'actifs amortis, provisions). Il peut être positif alors que l'activité opérationnelle se dégrade. <strong>Ne jamais analyser le résultat net seul.</strong></p>
+
+  <div class="divider"><span>Tableau synthétique des SIG</span></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Solde</th><th>Formule simplifiée</th><th>Question clé</th><th>Alerte si…</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Marge Brute</strong></td>
+          <td>CA − Coût des ventes</td>
+          <td>L'activité commerciale est-elle rentable ?</td>
+          <td>Taux en baisse régulière</td>
+        </tr>
+        <tr>
+          <td><strong>Valeur Ajoutée</strong></td>
+          <td>Marge Brute − Charges externes</td>
+          <td>Quelle richesse créons-nous en propre ?</td>
+          <td>VA/CA faible par rapport au secteur</td>
+        </tr>
+        <tr>
+          <td><strong>EBITDA/EBE</strong></td>
+          <td>VA − Personnel − Taxes</td>
+          <td>Génère-t-on de la trésorerie opérationnelle ?</td>
+          <td>EBITDA négatif (trésorerie structurelle insuffisante)</td>
+        </tr>
+        <tr>
+          <td><strong>REX / EBIT</strong></td>
+          <td>EBITDA − Amortissements</td>
+          <td>L'activité est-elle autonome financièrement ?</td>
+          <td>REX négatif de façon répétée</td>
+        </tr>
+        <tr>
+          <td><strong>Résultat Net</strong></td>
+          <td>REX +/− Financier +/− Exceptionnel − IS</td>
+          <td>Que reste-t-il après tout ?</td>
+          <td>À interpréter avec les autres indicateurs</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"><span>Exemple chiffré complet — Agri-Bio Coopérative</span></div>
+
+  <h3>Application sur un cas complet</h3>
+  <p><strong>Agri-Bio Coopérative</strong> est une SCOP de transformation et commercialisation de produits biologiques locaux. Voici son compte de résultat N, avec calcul des SIG :</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Poste</th><th>Montant (€)</th><th>SIG calculé</th></tr>
+      </thead>
+      <tbody>
+        <tr style="background:var(--ink);color:var(--parchment)">
+          <td><strong>Chiffre d'Affaires</strong></td>
+          <td style="font-family:var(--font-m);text-align:right">850 000</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>— Achats matières premières et marchandises</td>
+          <td style="font-family:var(--font-m);text-align:right;color:var(--ruby)">− 390 000</td>
+          <td></td>
+        </tr>
+        <tr style="background:#f0f0e8">
+          <td><strong>MARGE BRUTE (taux : 54,1%)</strong></td>
+          <td style="font-family:var(--font-m);text-align:right;font-weight:600;color:var(--accent)">460 000</td>
+          <td style="font-size:.75rem;color:var(--ink-muted)">SIG 1</td>
+        </tr>
+        <tr>
+          <td>— Charges externes (loyers, énergie, transport, compta, marketing)</td>
+          <td style="font-family:var(--font-m);text-align:right;color:var(--ruby)">− 145 000</td>
+          <td></td>
+        </tr>
+        <tr style="background:#f0f0e8">
+          <td><strong>VALEUR AJOUTÉE (taux : 37,1%)</strong></td>
+          <td style="font-family:var(--font-m);text-align:right;font-weight:600;color:var(--accent)">315 000</td>
+          <td style="font-size:.75rem;color:var(--ink-muted)">SIG 2</td>
+        </tr>
+        <tr>
+          <td>— Charges de personnel (8 salariés)</td>
+          <td style="font-family:var(--font-m);text-align:right;color:var(--ruby)">− 224 000</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>— Impôts et taxes (taxe foncière, CVAE…)</td>
+          <td style="font-family:var(--font-m);text-align:right;color:var(--ruby)">− 12 000</td>
+          <td></td>
+        </tr>
+        <tr style="background:#f0f0e8">
+          <td><strong>EBE / EBITDA (taux : 9,3%)</strong></td>
+          <td style="font-family:var(--font-m);text-align:right;font-weight:600;color:var(--accent)">79 000</td>
+          <td style="font-size:.75rem;color:var(--ink-muted)">SIG 3</td>
+        </tr>
+        <tr>
+          <td>— Dotations aux amortissements (équipements de transformation)</td>
+          <td style="font-family:var(--font-m);text-align:right;color:var(--ruby)">− 34 000</td>
+          <td></td>
+        </tr>
+        <tr style="background:#f0f0e8">
+          <td><strong>RÉSULTAT D'EXPLOITATION / REX (taux : 5,3%)</strong></td>
+          <td style="font-family:var(--font-m);text-align:right;font-weight:600;color:var(--accent)">45 000</td>
+          <td style="font-size:.75rem;color:var(--ink-muted)">SIG 4</td>
+        </tr>
+        <tr>
+          <td>Résultat financier (intérêts emprunt matériel)</td>
+          <td style="font-family:var(--font-m);text-align:right;color:var(--ruby)">− 8 500</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Résultat exceptionnel</td>
+          <td style="font-family:var(--font-m);text-align:right">0</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Impôt sur les bénéfices (IS)</td>
+          <td style="font-family:var(--font-m);text-align:right;color:var(--ruby)">− 9 125</td>
+          <td></td>
+        </tr>
+        <tr style="background:var(--ink);color:var(--parchment)">
+          <td><strong>RÉSULTAT NET</strong></td>
+          <td style="font-family:var(--font-m);text-align:right;font-weight:700;color:#a8e060">27 375</td>
+          <td style="font-size:.75rem;color:#666">SIG 5</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-exemple">
+    <div class="box-title">Exemple — Analyse des SIG d'Agri-Bio Coopérative</div>
+    <p><strong>Marge brute à 54% :</strong> Correcte pour une activité de transformation agroalimentaire (plus élevée que le commerce pur grâce à la transformation).</p>
+    <p><strong>Valeur ajoutée à 37% du CA :</strong> Solide. La coopérative crée une valeur réelle en propre, sans dépendre excessivement de la sous-traitance.</p>
+    <p><strong>EBE à 9,3% :</strong> Acceptable pour le secteur. Signifie que chaque euro de CA génère 9,3 centimes de flux de trésorerie opérationnel. C'est suffisant pour rembourser les emprunts et faire face aux aléas.</p>
+    <p><strong>REX à 5,3% :</strong> Plus faible après amortissements. Cela reflète le fait que la coopérative est investissante (34 000 € d'amortissements = investissements passés). Ce n'est pas alarmant si l'outil de production est récent.</p>
+    <p><strong>Résultat net de 27 375 € :</strong> Positif, mais modeste. Dans une SCOP, une partie de ce bénéfice sera reversée aux salariés-associés.</p>
+  </div>
+
+  <div class="box box-reperes">
+    <div class="box-title">Repères critiques — L'usage des SIG</div>
+    <div class="reperes-grid">
+      <div class="repere-card">
+        <div class="repere-label">Consensus académique</div>
+        <p>Les SIG sont des outils d'analyse standard en comptabilité de gestion française. Ils permettent un diagnostic beaucoup plus fin que le seul résultat net.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Pratiques dominantes</div>
+        <p>L'EBITDA est devenu le "roi" des indicateurs financiers dans le monde des fusions-acquisitions et du capital-investissement. Son usage généralisé peut conduire à des valorisations excessive.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Pratiques émergentes</div>
+        <p>Développement d'indicateurs hybrides : "EBITDA ajusté impact" qui tient compte des externalités environnementales et sociales. Encore marginal mais en croissance.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Points de débat</div>
+        <p>La répartition de la VA entre travail (salaires), capital (dividendes, investissements) et État (impôts) est un enjeu politique central. Les SIG rendent visible cette répartition — et donc la légitimité relative de chaque part.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-ouverture">
+    <div class="box-title">Ouverture — Débat économique actuel</div>
+    <p><strong>Indicateurs financiers vs indicateurs extra-financiers.</strong> La Directive CSRD (Corporate Sustainability Reporting Directive), entrée en application en Europe à partir de 2024-2025, oblige les grandes entreprises à publier des informations extra-financières avec le même niveau de rigueur que leurs comptes financiers. Le concept de <em>double matérialité</em> y est central : une entreprise doit mesurer à la fois l'impact de son environnement sur ses finances <em>et</em> l'impact de ses activités sur l'environnement et la société. Cela pose une question de fond : les SIG classiques mesurent ce que l'entreprise prend de la société. Que mesurent-ils de ce qu'elle lui redonne — ou lui coûte ?</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 5.1 — Calculer les SIG <span class="badge badge-easy">Facile</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Une boulangerie-pâtisserie artisanale présente les données suivantes :</p>
+      <ul>
+        <li>CA : 320 000 €</li>
+        <li>Achats matières premières : 96 000 €</li>
+        <li>Charges externes (loyer 28 000, énergie 9 000, livraisons 5 000, divers 3 000) : 45 000 €</li>
+        <li>Charges de personnel : 118 000 €</li>
+        <li>Taxes et impôts locaux : 4 000 €</li>
+        <li>Amortissements (four, vitrine, caisse) : 18 000 €</li>
+        <li>Résultat financier : − 4 500 €</li>
+        <li>IS : 12 375 €</li>
+      </ul>
+      <p><strong>Question :</strong> Calculez les 5 SIG et commentez la situation de cette boulangerie.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>Marge brute :</strong> 320 000 − 96 000 = <strong>224 000 € (70%)</strong> — Excellent pour une boulangerie artisanale (forte transformation).</p>
+        <p><strong>Valeur ajoutée :</strong> 224 000 − 45 000 = <strong>179 000 € (56%)</strong> — Très bonne : l'entreprise intègre beaucoup en interne.</p>
+        <p><strong>EBE :</strong> 179 000 − 118 000 − 4 000 = <strong>57 000 € (17,8%)</strong> — Solide pour le secteur artisanal.</p>
+        <p><strong>REX :</strong> 57 000 − 18 000 = <strong>39 000 € (12,2%)</strong> — Bonne marge opérationnelle. Les amortissements sont élevés (four professionnel coûteux) mais normaux.</p>
+        <p><strong>Résultat net :</strong> 39 000 − 4 500 − 12 375 = <strong>22 125 €</strong> — Positif et raisonnable.</p>
+        <p><strong>Commentaire :</strong> Boulangerie saine et rentable. Le modèle artisanal (forte VA) est plus résilient que la grande distribution. Le principal risque : la forte intensité en main-d'œuvre (37% du CA) rend le modèle sensible aux hausses des charges salariales.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 5.2 — Diagnostiquer à partir des SIG <span class="badge badge-med">Intermédiaire</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Vous disposez des SIG de deux entreprises du même secteur (restauration) :</p>
+      <div class="table-wrap" style="margin:.5rem 0">
+        <table>
+          <thead><tr><th>Indicateur</th><th>Restaurant A</th><th>Restaurant B</th></tr></thead>
+          <tbody>
+            <tr><td>CA</td><td>600 000 €</td><td>400 000 €</td></tr>
+            <tr><td>Marge brute</td><td>360 000 € (60%)</td><td>260 000 € (65%)</td></tr>
+            <tr><td>VA</td><td>240 000 € (40%)</td><td>195 000 € (48,8%)</td></tr>
+            <tr><td>EBE</td><td>48 000 € (8%)</td><td>54 000 € (13,5%)</td></tr>
+            <tr><td>REX</td><td>18 000 € (3%)</td><td>34 000 € (8,5%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Question :</strong> Lequel est le plus performant ? Formulez un diagnostic complet et identifiez les forces et faiblesses de chaque modèle.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>Restaurant A :</strong> CA plus élevé mais marges en % nettement inférieures. EBE à 8% : acceptable mais fragile. REX à 3% : très bas — la moindre baisse d'activité peut le mettre en perte. Les amortissements sont élevés (30 000 €) → investissements importants récents. Fort levier opérationnel = risque élevé si l'activité recule.</p>
+        <p><strong>Restaurant B :</strong> CA plus faible mais marges en % bien supérieures. EBE à 13,5% : excellent. REX à 8,5% : solide. Amortissements plus faibles (20 000 €). Modèle plus efficace à l'euro de CA. Mieux géré ou positionné sur un segment plus premium.</p>
+        <p><strong>Diagnostic :</strong> En valeur absolue, les deux entreprises génèrent des EBE similaires (~48 000 vs 54 000 €). Mais le Restaurant B est beaucoup plus résilient : avec un tiers de CA en moins, il est plus rentable. Le Restaurant A a probablement des frais de personnel disproportionnés par rapport à son positionnement (VA/CA à 40% vs 48,8%). <strong>Leçon clé : le volume de CA n'est pas un indicateur de performance.</strong></p>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 6 — EXERCICES PROGRESSIFS -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="exos">
+  <div class="sec-header">
+    <div class="sec-num">06</div>
+    <div class="sec-tw">
+      <div class="sec-tag">Exercices progressifs — 60 min</div>
+      <h2>Mettre en pratique : du cas simple au cas complet</h2>
+    </div>
+  </div>
+
+  <h3>A. Exercices courts de consolidation</h3>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 6.1 — Seuil de rentabilité d'un food truck <span class="badge badge-easy">Facile</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Un food truck de cuisine éthiopienne vend des plats à 12 € en moyenne. Coûts variables par plat : 4,20 €. Coûts fixes mensuels : loyer emplacement 800 €, assurance 150 €, abonnement plateforme livraison 90 €, remboursement emprunt camion 620 €. Total charges fixes : 1 660 €/mois.</p>
+      <p><strong>Questions :</strong> (a) Calculez la MCV unitaire et le taux de MCV. (b) Quel est le seuil de rentabilité mensuel en nombre de plats et en CA ? (c) Actuellement 200 plats/mois sont vendus — quel est le résultat ?</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>(a) MCV :</strong> 12 − 4,20 = <strong>7,80 € / plat</strong>. Taux de MCV : 7,80 / 12 = <strong>65%</strong>.</p>
+        <p><strong>(b) Seuil de rentabilité :</strong> 1 660 / 7,80 = <strong>213 plats/mois</strong> (arrondi au supérieur). En CA : 213 × 12 = 2 556 € ou 1 660 / 0,65 = 2 554 €.</p>
+        <p><strong>(c) À 200 plats :</strong> 200 × 7,80 − 1 660 = 1 560 − 1 660 = <strong>−100 €/mois</strong>. Le food truck est légèrement déficitaire. Il lui manque 13 plats supplémentaires pour atteindre l'équilibre.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 6.2 — Calcul de rentabilité d'une offre <span class="badge badge-easy">Facile</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Un consultant indépendant propose deux types de missions : (A) audit flash 1 jour à 1 500 €, coûts directs (déplacement, rapport) 150 € ; (B) accompagnement sur 5 jours à 5 000 €, coûts directs 800 €.</p>
+      <p><strong>Question :</strong> Quelle mission est la plus rentable en marge absolue ? En taux de marge ? Si vous n'aviez que 10 jours disponibles ce mois-ci, quelle combinaison maximisez-vous ? (une mission B = 5 jours, une mission A = 1 jour)</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p>Mission A : marge = 1 500 − 150 = <strong>1 350 €</strong>, taux = 90%. Mission B : marge = 5 000 − 800 = <strong>4 200 €</strong>, taux = 84%.</p>
+        <p><strong>En absolu :</strong> B est plus rentable. <strong>En taux :</strong> A est légèrement meilleure.</p>
+        <p><strong>Sur 10 jours :</strong> 2 × B = 2 × 4 200 = 8 400 €. Ou 2 × B (10j) — pas de place pour A. Alternative : 1 × B (5j) + 5 × A (5j) = 4 200 + 6 750 = <strong>10 950 €</strong>. La combinaison B + 5A est bien plus rentable ! Les missions A sont plus rentables par jour travaillé : 1 350/jour vs 840/jour pour B. La "marge par unité de contrainte" (ici : le temps) est le bon critère de décision.</p>
+      </div>
+    </details>
+  </div>
+
+  <h3>B. Cas intermédiaire — Studio de yoga indépendant</h3>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 6.3 — Analyse et leviers d'amélioration <span class="badge badge-med">Intermédiaire</span></div>
+    </div>
+    <div class="ex-body">
+      <p><strong>Contexte :</strong> Léa a ouvert un studio de yoga il y a 2 ans à Lyon. Elle propose des cours en groupe (12 €/cours, 15 élèves max), des cours particuliers (60 €/h) et des stages week-end (180 €/personne, max 10 personnes). L'exercice passé :</p>
+      <ul>
+        <li>Cours collectifs : 1 200 cours dans l'année, taux de remplissage moyen 70% (10,5 élèves) → CA : 1 200 × 10,5 × 12 = 151 200 €</li>
+        <li>Cours particuliers : 120 heures → CA : 7 200 €</li>
+        <li>Stages week-end : 8 stages, 8 personnes en moyenne → CA : 11 520 €</li>
+        <li><strong>CA total : 169 920 €</strong></li>
+      </ul>
+      <p>Charges : Loyer du studio 24 000 €, Salaire d'une assistante mi-temps 14 400 €, Interventions de professeurs invités 8 000 €, Abonnements (musique, gestion, assurance) 3 600 €, Communication 2 400 €, Amortissements (équipements, travaux) 9 000 €, Résultat financier −1 200 € (emprunt travaux), IS 15% sur les premiers 42 500 € puis 25%.</p>
+      <p><strong>Questions :</strong> (a) Calculez les SIG. (b) Identifiez les 3 principaux leviers d'amélioration de la rentabilité. (c) Léa envisage d'augmenter son loyer (nouveau studio 40% plus grand, loyer +12 000 €) pour pouvoir faire 50% de cours en plus. Analysez cette décision.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>(a) SIG :</strong> Ce studio est une activité de services purs — pas d'achats de marchandises. La marge brute ≈ CA (96% → quelques matériaux, tapis, bloc de yoga, thé).</p>
+        <p>Charges externes : 24 000 + 8 000 + 3 600 + 2 400 = 38 000 €. VA = 169 920 − 38 000 = <strong>131 920 €</strong> (77,6% du CA).</p>
+        <p>EBE = 131 920 − 14 400 = <strong>117 520 €</strong> (69,2%). REX = 117 520 − 9 000 = <strong>108 520 €</strong>.</p>
+        <p><em>Attention :</em> Ce REX inclut la "rémunération" de Léa. Si elle se verse 40 000 €/an, le REX "réel" de l'activité est 108 520 − 40 000 = 68 520 €. Résultat après financier : 108 520 − 1 200 = 107 320 €. IS ≈ 6 375 + (107 320 − 42 500) × 25% = 6 375 + 17 205 = 23 580 €. Résultat net ≈ <strong>83 740 €</strong> (dont le revenu de Léa si non compté en charges).</p>
+        <p><strong>(b) Leviers :</strong></p>
+        <ul>
+          <li>Augmenter le taux de remplissage des cours (de 70% à 85% = +21 élèves/jour × 12 € × 1 200 cours = +302 400 − 151 200... non, +15% de remplissage × 1 200 × 12 = 21 600 € de CA supplémentaire à coût quasi nul)</li>
+          <li>Développer des formats hybrides (cours en ligne à faible coût marginal, accès à des revenus sans limite géographique)</li>
+          <li>Augmenter le prix des stages week-end (forte valeur perçue, remplissage à 80% = marge de hausse)</li>
+        </ul>
+        <p><strong>(c) Décision d'agrandissement :</strong> Nouveau loyer = 24 000 + 12 000 = 36 000 €. Hausse des charges fixes : +12 000 €. Si 50% de cours en plus (1 800 cours, même taux de 70%) → CA cours collectifs = 1 800 × 10,5 × 12 = 226 800 € (+75 600 €). Gain net maximal avant autres effets : 75 600 − 12 000 = +63 600 €. <strong>Semble positif.</strong> Mais risques : le taux de remplissage peut baisser avec plus d'offre, les coûts annexes augmentent (énergie, entretien), il faut recruter des professeurs supplémentaires. La décision mérite d'être simulée à différents niveaux de remplissage avant engagement.</p>
+      </div>
+    </details>
+  </div>
+
+  <h3>C. Cas complet — Éco-Chantier, entreprise de rénovation durable</h3>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 6.4 — Reconstruction, interprétation et stratégie <span class="badge badge-hard">Avancé</span></div>
+    </div>
+    <div class="ex-body">
+      <p><strong>Contexte :</strong> Éco-Chantier est une PME spécialisée dans la rénovation thermique de logements (isolation, menuiseries, pompes à chaleur). Elle emploie 12 personnes (6 artisans, 2 conducteurs de travaux, 2 commerciaux, 1 assistante, 1 dirigeant). Voici les données brutes de son exercice N.</p>
+
+      <p><strong>Données brutes :</strong></p>
+      <ul>
+        <li>Chantiers réalisés : 85 chantiers dans l'année</li>
+        <li>Panier moyen par chantier : 18 500 € HT</li>
+        <li>Achats de matériaux : 43% du CA</li>
+        <li>Sous-traitance (certains corps d'état spécialisés) : 8% du CA</li>
+        <li>Frais de déplacement et carburant : 28 000 €</li>
+        <li>Location de matériel : 15 000 €</li>
+        <li>Loyers des locaux (dépôt + bureaux) : 32 000 €</li>
+        <li>Assurances (RC décennale, véhicules) : 18 000 €</li>
+        <li>Comptabilité et juridique : 8 500 €</li>
+        <li>Communication et prospection : 12 000 €</li>
+        <li>Charges de personnel (coût employeur total) : 520 000 €</li>
+        <li>Amortissements (véhicules, outillage, matériel informatique) : 38 000 €</li>
+        <li>Résultat financier : −14 000 € (crédit-bail véhicules et ligne de trésorerie)</li>
+        <li>Résultat exceptionnel : +6 500 € (indemnité d'assurance suite à sinistre chantier)</li>
+        <li>Taux d'IS : 25%</li>
+      </ul>
+
+      <p><strong>Questions :</strong><br>
+      (a) Calculez le CA.<br>
+      (b) Calculez le montant des achats de matériaux et de la sous-traitance.<br>
+      (c) Reconstituez le compte de résultat ligne par ligne.<br>
+      (d) Calculez les 5 SIG.<br>
+      (e) Interprétez chaque SIG et portez un diagnostic global.<br>
+      (f) Identifiez 3 risques majeurs pour ce modèle.<br>
+      (g) Proposez 3 leviers d'amélioration de la rentabilité avec chiffrage indicatif.</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé complet et détaillé</summary>
+      <div class="corrige">
+        <h5>Corrigé complet</h5>
+        <p><strong>(a) CA :</strong> 85 chantiers × 18 500 € = <strong>1 572 500 €</strong></p>
+        <p><strong>(b) Achats et sous-traitance :</strong><br>
+        Matériaux : 1 572 500 × 43% = <strong>676 175 €</strong><br>
+        Sous-traitance : 1 572 500 × 8% = <strong>125 800 €</strong></p>
+
+        <p><strong>(c) Compte de résultat :</strong></p>
+        <ul>
+          <li>CA : 1 572 500 €</li>
+          <li>— Achats matériaux : −676 175 €</li>
+          <li><strong>Marge brute : 896 325 € (57%)</strong></li>
+          <li>— Sous-traitance : −125 800 €</li>
+          <li>— Frais déplacement : −28 000 €</li>
+          <li>— Location matériel : −15 000 €</li>
+          <li>— Loyers : −32 000 €</li>
+          <li>— Assurances : −18 000 €</li>
+          <li>— Compta/juridique : −8 500 €</li>
+          <li>— Communication : −12 000 €</li>
+          <li>Total charges externes : −239 300 €</li>
+          <li><strong>VA : 657 025 € (41,8% du CA)</strong></li>
+          <li>— Charges de personnel : −520 000 €</li>
+          <li><strong>EBE : 137 025 € (8,7%)</strong></li>
+          <li>— Amortissements : −38 000 €</li>
+          <li><strong>REX : 99 025 € (6,3%)</strong></li>
+          <li>+/− Résultat financier : −14 000 €</li>
+          <li>+/− Résultat exceptionnel : +6 500 €</li>
+          <li>Résultat avant IS : 91 525 €</li>
+          <li>— IS (25%) : −22 881 €</li>
+          <li><strong>Résultat net : 68 644 €</strong></li>
+        </ul>
+
+        <p><strong>(e) Interprétation des SIG :</strong></p>
+        <p><strong>Marge brute (57%) :</strong> Correcte pour le BTP rénovation. La part des matériaux (43%) est dans les normes du secteur. Attention : ce taux peut baisser si les prix des matériaux augmentent et ne sont pas répercutés.</p>
+        <p><strong>VA (41,8%) :</strong> Satisfaisante. La sous-traitance (8%) reste maîtrisée. L'entreprise intègre l'essentiel de sa production.</p>
+        <p><strong>EBE (8,7%) :</strong> Dans la fourchette basse mais acceptable pour le BTP. Signifie que l'entreprise génère une trésorerie opérationnelle suffisante pour rembourser ses financements.</p>
+        <p><strong>REX (6,3%) :</strong> Positif mais pas très élevé. Les amortissements (véhicules, matériel) sont un poste significatif — ce qui est normal dans un métier de terrain.</p>
+        <p><strong>Résultat net (68 644 €) :</strong> Positif. Sur 1,57 M€ de CA, c'est un taux de 4,4%. Modeste mais l'entreprise est viable et peut s'autofinancer partiellement.</p>
+
+        <p><strong>(f) Risques majeurs :</strong></p>
+        <ul>
+          <li><strong>Dépendance aux aides publiques :</strong> La rénovation thermique est très soutenue par MaPrimeRénov', CEE… Une révision de ces dispositifs impacterait directement la demande.</li>
+          <li><strong>Volatilité des prix des matériaux :</strong> En 2021-2023, les prix ont bondi de 20-40%. Si les devis sont signés sans clause de révision, les marges s'effondrent.</li>
+          <li><strong>Tension sur la main-d'œuvre qualifiée :</strong> Le secteur souffre d'une pénurie structurelle d'artisans qualifiés. Une augmentation des salaires nécessaire pour fidéliser comprimerait encore plus l'EBE.</li>
+        </ul>
+
+        <p><strong>(g) Leviers d'amélioration :</strong></p>
+        <ul>
+          <li><strong>Augmenter le panier moyen :</strong> Passer de 18 500 € à 20 000 € (+8%) par la montée en gamme (systèmes plus complexes, accompagnement administratif des aides inclus). Si CA passe à 1 700 000 € avec les mêmes charges → REX ≈ 226 000 € (+128 000 €). Impact majeur.</li>
+          <li><strong>Systématiser les clauses de révision des prix :</strong> Inclure dans tous les devis une clause d'indexation sur l'indice BT01. Protège les marges en cas de hausse des matériaux sans friction commerciale.</li>
+          <li><strong>Optimiser le taux d'utilisation des artisans :</strong> Si les 6 artisans passent de 80% à 90% de temps productif facturable, c'est ~10% de CA supplémentaire à charges quasi constantes. Meilleure planification des chantiers et réduction des temps morts.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 7 — MODÈLES ÉCONOMIQUES ET HYBRIDATION -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="modeles">
+  <div class="sec-header">
+    <div class="sec-num">07</div>
+    <div class="sec-tw">
+      <div class="sec-tag">Modèles économiques et hybridation — 30 min</div>
+      <h2>Architectures de revenus et leurs logiques</h2>
+    </div>
+  </div>
+
+  <p>Comprendre les coûts et les SIG, c'est bien. Comprendre comment les revenus sont <em>architecturés</em>, c'est stratégique. Les modèles économiques déterminent la prévisibilité des revenus, la structure de coûts naturelle, et la logique de croissance.</p>
+
+  <div class="model-grid">
+    <div class="model-card">
+      <div class="mc-icon">🔄</div>
+      <div class="mc-name">Abonnement</div>
+      <div class="mc-tag">Récurrence</div>
+      <p>Le client paie régulièrement (mensuel/annuel) pour accéder à un service. Revenus prévisibles, trésorerie favorable. Le risque principal : le churn (taux d'annulation).</p>
+      <div class="mc-metrics">
+        <div class="mc-m"><strong>Prévisibilité</strong> Très haute</div>
+        <div class="mc-m"><strong>Scalabilité</strong> Haute</div>
+        <div class="mc-m"><strong>Exemples</strong> Netflix, Spotify, Notion</div>
+        <div class="mc-m"><strong>Risque clé</strong> Churn, acquisition coûteuse</div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="mc-icon">💸</div>
+      <div class="mc-name">Transaction</div>
+      <div class="mc-tag">Acte à l'unité</div>
+      <p>Le client paie à chaque achat. Revenus variables et peu prévisibles. Nécessite un flux constant de nouveaux clients ou d'achats répétés.</p>
+      <div class="mc-metrics">
+        <div class="mc-m"><strong>Prévisibilité</strong> Basse</div>
+        <div class="mc-m"><strong>Scalabilité</strong> Limitée</div>
+        <div class="mc-m"><strong>Exemples</strong> Commerce, restauration, immobilier</div>
+        <div class="mc-m"><strong>Risque clé</strong> Dépendance au volume</div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="mc-icon">🔗</div>
+      <div class="mc-name">Plateforme</div>
+      <div class="mc-tag">Intermédiation</div>
+      <p>La plateforme met en relation des offreurs et des demandeurs, et prélève une commission. Les effets de réseau créent une barrière à l'entrée naturelle.</p>
+      <div class="mc-metrics">
+        <div class="mc-m"><strong>Prévisibilité</strong> Moyenne</div>
+        <div class="mc-m"><strong>Scalabilité</strong> Très haute</div>
+        <div class="mc-m"><strong>Exemples</strong> Airbnb, Amazon, Leboncoin</div>
+        <div class="mc-m"><strong>Risque clé</strong> Masse critique, régulation</div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="mc-icon">🛠️</div>
+      <div class="mc-name">Service / Projet</div>
+      <div class="mc-tag">Prestation</div>
+      <p>Vente de temps et d'expertise. Revenus liés à la disponibilité humaine (plafonnée). Forte valeur ajoutée unitaire, scalabilité contrainte.</p>
+      <div class="mc-metrics">
+        <div class="mc-m"><strong>Prévisibilité</strong> Faible à moyenne</div>
+        <div class="mc-m"><strong>Scalabilité</strong> Limitée</div>
+        <div class="mc-m"><strong>Exemples</strong> Conseil, agences, artisans</div>
+        <div class="mc-m"><strong>Risque clé</strong> Taux d'occupation</div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="mc-icon">📄</div>
+      <div class="mc-name">Licence</div>
+      <div class="mc-tag">Droit d'usage</div>
+      <p>Un actif intellectuel (logiciel, brevet, marque) est cédé temporairement contre paiement. Coût marginal nul une fois l'actif créé.</p>
+      <div class="mc-metrics">
+        <div class="mc-m"><strong>Prévisibilité</strong> Haute (si long terme)</div>
+        <div class="mc-m"><strong>Scalabilité</strong> Très haute</div>
+        <div class="mc-m"><strong>Exemples</strong> Microsoft (Office), brevets pharma</div>
+        <div class="mc-m"><strong>Risque clé</strong> Contrefaçon, obsolescence</div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="mc-icon">🆓</div>
+      <div class="mc-name">Freemium</div>
+      <div class="mc-tag">Conversion</div>
+      <p>Service de base gratuit pour acquérir des utilisateurs, puis conversion vers une offre payante. La monétisation repose sur un taux de conversion et sur les effets de réseau.</p>
+      <div class="mc-metrics">
+        <div class="mc-m"><strong>Prévisibilité</strong> Faible à moyenne</div>
+        <div class="mc-m"><strong>Scalabilité</strong> Haute</div>
+        <div class="mc-m"><strong>Exemples</strong> Linkedin, Dropbox, Duolingo</div>
+        <div class="mc-m"><strong>Risque clé</strong> Coût des utilisateurs gratuits</div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="mc-icon">♻️</div>
+      <div class="mc-name">Circulaire</div>
+      <div class="mc-tag">Ressources bouclées</div>
+      <p>Le modèle intègre la récupération, la réparation, la location ou le recyclage. Réduit la dépendance aux matières premières vierges et peut créer de nouvelles sources de revenus.</p>
+      <div class="mc-metrics">
+        <div class="mc-m"><strong>Prévisibilité</strong> Variable</div>
+        <div class="mc-m"><strong>Scalabilité</strong> Dépend du modèle</div>
+        <div class="mc-m"><strong>Exemples</strong> Michelin (pneus au km), Décathlon occasion</div>
+        <div class="mc-m"><strong>Risque clé</strong> Complexité opérationnelle</div>
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="mc-icon">🧩</div>
+      <div class="mc-name">Hybride</div>
+      <div class="mc-tag">Combinaison</div>
+      <p>La plupart des entreprises matures combinent plusieurs logiques de revenus pour diversifier, réduire les risques et lisser la trésorerie. La combinaison est une source de résilience.</p>
+      <div class="mc-metrics">
+        <div class="mc-m"><strong>Prévisibilité</strong> Plus haute (diversification)</div>
+        <div class="mc-m"><strong>Scalabilité</strong> Variable selon la combinaison</div>
+        <div class="mc-m"><strong>Exemples</strong> Apple (hardware + services), Amazon</div>
+        <div class="mc-m"><strong>Risque clé</strong> Complexité de gestion</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span>Tableau comparatif synthétique</span></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Modèle</th><th>Logique de revenus</th><th>Structure de coûts naturelle</th><th>Rentabilité à l'échelle</th><th>Risques principaux</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Abonnement</strong></td><td>Récurrence, fidélisation</td><td>Fixes élevés (plateforme/service) + faibles variables</td><td>Très forte (coût marginal faible)</td><td>Churn, acquisition coûteuse</td></tr>
+        <tr><td><strong>Transaction</strong></td><td>Volume de ventes</td><td>Variables souvent élevées (marchandises)</td><td>Constante selon le volume</td><td>Imprévisibilité, concurrence prix</td></tr>
+        <tr><td><strong>Plateforme</strong></td><td>Commission sur transactions tierces</td><td>Infrastructure + coûts d'animation</td><td>Très forte (effets réseau)</td><td>Masse critique, régulation</td></tr>
+        <tr><td><strong>Service</strong></td><td>Temps et expertise</td><td>Variables humaines (salaires)</td><td>Plafonnée par la capacité humaine</td><td>Dépendance individus clés</td></tr>
+        <tr><td><strong>Licence</strong></td><td>Droit d'usage d'un actif</td><td>Investissement initial fort, puis quasi-nul</td><td>Très forte une fois l'actif créé</td><td>Imitation, obsolescence</td></tr>
+        <tr><td><strong>Freemium</strong></td><td>Conversion gratuit→payant</td><td>Coût de service des utilisateurs gratuits</td><td>Forte si taux de conversion suffisant</td><td>Utilisateurs gratuits coûteux</td></tr>
+        <tr><td><strong>Circulaire</strong></td><td>Multiples flux (location, réparation…)</td><td>Opérations de collecte/traitement (semi-fixes)</td><td>Variable selon la maturité</td><td>Complexité logistique, marché secondaire</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-reperes">
+    <div class="box-title">Repères critiques — Les modèles économiques et leurs angles morts</div>
+    <div class="reperes-grid">
+      <div class="repere-card">
+        <div class="repere-label">Consensus académique</div>
+        <p>La diversification des sources de revenus réduit la volatilité et améliore la résilience. Les modèles à récurrence ont une valorisation financière plus élevée.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Pratiques dominantes</div>
+        <p>L'"abonnementification" de l'économie (abonnement pour des rasoirs, des voitures, des logiciels…) est perçue favorablement par les marchés financiers. Elle garantit des flux prévisibles.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Pratiques émergentes</div>
+        <p>Modèles "à l'usage" (pay-per-use), économie de la fonctionnalité, leasing de produits avec reprise : séparent la propriété de l'usage pour réduire la consommation de ressources.</p>
+      </div>
+      <div class="repere-card">
+        <div class="repere-label">Points de débat</div>
+        <p>L'abonnement généralisé transfère le risque sur le consommateur (engagement de paiement continu) et peut créer des "frictions de résiliation" qui piègent les clients. Est-ce de la création de valeur ou de la capture forcée ?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-ouverture">
+    <div class="box-title">Ouverture — Débat économique actuel</div>
+    <p><strong>L'économie de la fonctionnalité : vendre l'usage, pas le produit.</strong> Michelin ne vend plus des pneus à certains clients de flottes — il vend des kilomètres parcourus. Xerox facture des copies, pas des photocopieurs. Ce modèle est appelé "économie de la fonctionnalité" (Stahel, 1986). Il crée des incitations inverses : le fabricant a intérêt à ce que ses produits durent le plus longtemps possible, soient facilement réparables et maintenables. C'est une logique radicalement différente de l'obsolescence programmée. Certains économistes y voient un levier puissant de décarbonation de l'industrie. D'autres soulignent que ce modèle peut concentrer le pouvoir chez quelques acteurs qui "possèdent" l'ensemble de la chaîne et dépossèdent les utilisateurs.</p>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 7.1 — Identifier et classer des modèles <span class="badge badge-easy">Facile</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Pour chacune des entreprises suivantes, identifiez le(s) modèle(s) économique(s) et la principale logique de revenus :</p>
+      <ul>
+        <li>Doctolib (plateforme de prise de rendez-vous médicaux)</li>
+        <li>Vinted (marketplace d'occasion entre particuliers)</li>
+        <li>ManoMano (marketplace de bricolage)</li>
+        <li>Back Market (marketplace de reconditionné)</li>
+        <li>Blablacar (covoiturage)</li>
+      </ul>
+    </div>
+    <details>
+      <summary>Voir le corrigé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>Doctolib :</strong> Abonnement des praticiens (B2B), logique SaaS. Les patients utilisent gratuitement. Revenus prévisibles.</p>
+        <p><strong>Vinted :</strong> Plateforme + commission sur les transactions (acheteurs paient des frais de protection). Freemium pour les vendeurs. Effets de réseau puissants.</p>
+        <p><strong>ManoMano :</strong> Plateforme marketplace. Commission sur les ventes des marchands partenaires. Modèle de type Amazon, mais spécialisé.</p>
+        <p><strong>Back Market :</strong> Plateforme + garantie premium payante. Hybride : marketplace de base + services additionnels (assurance, garantie étendue).</p>
+        <p><strong>Blablacar :</strong> Plateforme de mise en relation + commission sur chaque trajet. Le conducteur offre son trajet, Blablacar prend un pourcentage. Économie de partage monétisée.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div class="ex-title">Exercice 7.2 — Comparer l'impact financier de deux modèles <span class="badge badge-med">Intermédiaire</span></div>
+    </div>
+    <div class="ex-body">
+      <p>Un éditeur de logiciel RH hésite entre deux modèles :</p>
+      <ul>
+        <li><strong>Modèle A (licence) :</strong> vente unique à 4 800 €/licence, coût de support annuel offert pendant 2 ans. Il vise 50 ventes/an.</li>
+        <li><strong>Modèle B (SaaS) :</strong> abonnement à 49 €/mois/client. Il estime un taux de churn mensuel de 2% et vise 200 clients actifs après 12 mois de commercialisation.</li>
+      </ul>
+      <p>Les coûts de développement sont identiques. Coûts de support estimés : 150 €/client/an (A) et 80 €/client/an (B).</p>
+      <p><strong>Question :</strong> Comparez les revenus annuels, les coûts de support, et la "valeur à vie" (LTV) d'un client dans chaque modèle. Quel modèle recommandez-vous et pourquoi ?</p>
+    </div>
+    <details>
+      <summary>Voir le corrigé</summary>
+      <div class="corrige">
+        <h5>Corrigé</h5>
+        <p><strong>Modèle A :</strong> CA an 1 = 50 × 4 800 = 240 000 €. Coûts support = 50 × 150 = 7 500 €. Revenu net opérationnel estimé : ~232 500 €. Mais en an 2-3 : peu de revenus nouveaux si les ventes stagnent (pas de récurrence).</p>
+        <p><strong>Modèle B :</strong> En supposant 200 clients actifs en fin d'année 1, avec une rampe progressive, le CA annuel moyen ≈ ~80 000-100 000 € sur la première année (montée en puissance). CA stable à 200 clients : 200 × 49 × 12 = 117 600 €/an. Coûts support = 200 × 80 = 16 000 €.</p>
+        <p><strong>LTV :</strong> Taux de churn 2%/mois → durée de vie moyenne = 1/0,02 = 50 mois. LTV = 49 × 50 − 80 × (50/12) ≈ 2 450 − 333 = <strong>2 117 €</strong> vs 4 800 − 150 × 2 = <strong>4 500 €</strong> pour la licence.</p>
+        <p><strong>Recommandation :</strong> La licence génère une LTV supérieure par client, mais le modèle SaaS crée une trésorerie récurrente, une valorisation plus élevée (les investisseurs valorisent les revenus récurrents avec un multiple supérieur), et une meilleure visibilité. Si l'objectif est la croissance et la valorisation à terme, B est préférable. Si l'objectif est la rentabilité immédiate avec peu de clients, A peut être plus adapté. Dans les deux cas, réduire le churn (B) ou augmenter les ventes annuelles (A) sont les leviers prioritaires.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 8 — OUVERTURE REGEN -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section regen-section" id="regen">
+  <div class="sec-header">
+    <div class="sec-num" style="background:#2a3a22;color:#7ab648">08</div>
+    <div class="sec-tw">
+      <div class="sec-tag" style="color:#7ab648">Ouverture Regen — 20 à 30 min</div>
+      <h2>Les limites de la lecture financière</h2>
+    </div>
+  </div>
+
+  <p>Les outils que nous avons vus — compte de résultat, SIG, analyse de coûts — sont indispensables. Ils constituent un langage universel de la performance économique. Mais ce langage a des angles morts. Cette section les explore avec rigueur, sans idéaliser les alternatives.</p>
+
+  <div class="regen-principle">
+    <div class="rp-title">1. Ce que le compte de résultat ne mesure pas</div>
+    <p>Le compte de résultat recense les flux qui font l'objet d'une transaction marchande. Il ignore, par construction, tout ce qui n'a pas de prix. Or, une entreprise consomme et produit bien plus que ce que ses factures résument :</p>
+    <ul style="margin-top:.7rem">
+      <li><strong>Ressources naturelles "gratuites" :</strong> eau, sol, air, biodiversité, stabilité climatique. Utilisées gratuitement, non comptabilisées comme charges.</li>
+      <li><strong>Travail non marchand :</strong> soins, éducation familiale, bénévolat qui rendent possible la vie économique mais n'apparaissent pas dans les comptes.</li>
+      <li><strong>Capital social :</strong> confiance, cohésion sociale, institutions — dont l'entreprise bénéficie sans les financer directement.</li>
+      <li><strong>Coûts différés :</strong> une pollution aujourd'hui non payée sera une charge pour quelqu'un d'autre demain (collectivités, assurances, systèmes de santé).</li>
+    </ul>
+  </div>
+
+  <div class="regen-principle">
+    <div class="rp-title">2. Les externalités : définition et enjeu</div>
+    <p>Une <strong>externalité</strong> est un effet d'une activité économique sur des tiers qui n'ont pas participé à la transaction. Elle peut être :</p>
+    <ul style="margin-top:.5rem">
+      <li><strong>Négative :</strong> une usine qui pollue une rivière impose des coûts aux pêcheurs, aux habitants, aux collectivités locales — sans les compenser. Ces coûts sont "externalisés", c'est-à-dire portés par la société.</li>
+      <li><strong>Positive :</strong> une entreprise qui forme ses salariés crée un capital humain qui profite aussi à d'autres employeurs futurs. Elle sous-investit en formation si elle n'est pas compensée pour cet effet positif.</li>
+    </ul>
+    <p style="margin-top:.7rem">Le problème des externalités est que le compte de résultat standard les ignore. Une entreprise peut être très rentable financièrement tout en imposant des coûts considérables à la société — et inversement.</p>
+  </div>
+
+  <div class="regen-principle">
+    <div class="rp-title">3. Tentatives de quantification : l'impact comptabilisé</div>
+    <p>Des travaux académiques et des expérimentations d'entreprises cherchent à <em>monétiser</em> les impacts pour les intégrer à des "comptes élargis". Exemples :</p>
+    <ul style="margin-top:.5rem">
+      <li><strong>Trucost/S&P :</strong> a estimé que si les 1 000 plus grandes entreprises mondiales devaient payer pour leurs externalités environnementales (carbone, eau, pollution), leurs profits combinés disparaîtraient complètement.</li>
+      <li><strong>Puma :</strong> a réalisé en 2011 le premier "Environmental Profit and Loss Account" — un compte de résultat environnemental qui estimait ses impacts à ~145 M€ alors que son résultat net était de ~202 M€.</li>
+      <li><strong>Double matérialité (CSRD) :</strong> impose aux entreprises de mesurer à la fois l'impact de l'environnement sur leurs finances ET l'impact de leurs activités sur l'environnement et la société.</li>
+    </ul>
+  </div>
+
+  <div class="regen-principle">
+    <div class="rp-title">4. Modèles économiques régénératifs ou alternatifs</div>
+    <p>Des tentatives existent pour concevoir des modèles économiques qui internalisent davantage leurs impacts. Il est important de les présenter avec nuance : elles sont prometteuses mais comportent aussi des limites et des défis réels.</p>
+    <ul style="margin-top:.5rem">
+      <li><strong>Économie circulaire :</strong> boucler les flux de matières pour réduire les déchets et la consommation de ressources vierges. Défi : la logistique inverse est coûteuse et complexe.</li>
+      <li><strong>Économie de la fonctionnalité :</strong> vendre l'usage plutôt que le produit. Crée des incitations à la durabilité. Défi : concentration du pouvoir, complexité contractuelle.</li>
+      <li><strong>Comptabilité multi-capitaux :</strong> mesurer et gérer le capital naturel, social et humain en parallèle du capital financier. Défi : manque de standardisation, difficulté de mesure.</li>
+      <li><strong>Entreprises à mission, coopératives, SCIC :</strong> structures juridiques qui intègrent des objectifs non financiers dans la gouvernance. Défi : tension possible entre objectifs multiples, gouvernance complexe.</li>
+    </ul>
+  </div>
+
+  <div class="box box-reperes" style="background:#1a2a12;border-color:#3a5a2a">
+    <div class="box-title" style="color:#c8e6a0">Repères critiques — La finance d'entreprise face aux limites planétaires</div>
+    <div class="reperes-grid">
+      <div class="repere-card" style="background:#0f1a0f;border-top-color:#7ab648">
+        <div class="repere-label" style="color:#7ab648">Consensus académique</div>
+        <p style="color:#c4c0b8">Les externalités sont un concept établi depuis Pigou (1920). Le marché sous-produit les biens publics et sur-produit les nuisances si les prix ne reflètent pas les coûts sociaux complets.</p>
+      </div>
+      <div class="repere-card" style="background:#0f1a0f;border-top-color:#7ab648">
+        <div class="repere-label" style="color:#7ab648">Pratiques dominantes</div>
+        <p style="color:#c4c0b8">La plupart des entreprises optimisent leurs résultats financiers sans intégrer les coûts environnementaux et sociaux non réglementés. C'est rationnel à l'échelle de l'entreprise ; problématique à l'échelle systémique.</p>
+      </div>
+      <div class="repere-card" style="background:#0f1a0f;border-top-color:#7ab648">
+        <div class="repere-label" style="color:#7ab648">Pratiques émergentes</div>
+        <p style="color:#c4c0b8">CSRD, taxonomie européenne, normes ISSB, comptabilité des capitaux naturels — des cadres réglementaires et volontaires se développent pour rendre les impacts extra-financiers mesurables et comparables.</p>
+      </div>
+      <div class="repere-card" style="background:#0f1a0f;border-top-color:#7ab648">
+        <div class="repere-label" style="color:#7ab648">Points de débat</div>
+        <p style="color:#c4c0b8">La monétisation des impacts naturels pose un problème philosophique : peut-on vraiment fixer un prix à une espèce, à un écosystème, à la stabilité climatique ? Quelle est la limite de la logique marchande ?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box box-ouverture" style="background:#1a2a12;border-color:#3a5a2a;border-left-color:#7ab648">
+    <div class="box-title" style="color:#a8d478">Ouverture — Sobriété vs croissance</div>
+    <p style="color:#c4c0b8"><strong>Le débat sur la croissance comme condition de la performance financière.</strong> Les outils financiers que nous avons étudiés (SIG, compte de résultat, seuil de rentabilité) ont été construits dans un contexte où la croissance du CA était présumée désirable et possible de manière continue. Ce présupposé est aujourd'hui contesté par des économistes comme Kate Raworth (Donut Economics) ou Tim Jackson (Prosperity Without Growth). La question n'est pas tranchée : peut-on concevoir des modèles d'entreprise viables économiquement, offrant de bons salaires et des investissements suffisants, sans croissance du CA ? Certaines entreprises (coopératives, entreprises à mission) expérimentent des voies. Les outils financiers ne disparaissent pas dans ce cadre — mais leur usage et leur interprétation changent radicalement.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 9 — CONCLUSION -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="concl">
+  <div class="sec-header">
+    <div class="sec-num">09</div>
+    <div class="sec-tw">
+      <div class="sec-tag">Conclusion</div>
+      <h2>Synthèse, erreurs fréquentes et transition</h2>
+    </div>
+  </div>
+
+  <p>Ce cours vous a fait passer de la question "combien je vends ?" à la question beaucoup plus riche "est-ce que je gagne de l'argent, et pourquoi ?" Voici les éléments essentiels à maîtriser.</p>
+
+  <div class="concl-grid">
+    <div class="concl-card cc-notions">
+      <div class="cc-title-c">Notions à maîtriser absolument</div>
+      <ul class="check-list">
+        <li>Distinguer coûts fixes, variables et semi-variables</li>
+        <li>Calculer la marge sur coût variable et le seuil de rentabilité</li>
+        <li>Reconstituer un compte de résultat simple</li>
+        <li>Calculer et interpréter la marge brute, l'EBE et le REX</li>
+        <li>Comprendre ce que chaque SIG "dit" de l'entreprise</li>
+        <li>Distinguer un résultat net d'un résultat opérationnel</li>
+        <li>Relier la structure de coûts à la logique du modèle économique</li>
+        <li>Identifier les sources de revenus et leur logique</li>
+      </ul>
+    </div>
+    <div class="concl-card cc-erreurs">
+      <div class="cc-title-c">Erreurs fréquentes à éviter</div>
+      <ul class="check-list">
+        <li>Confondre CA et rentabilité ("on fait du CA donc ça marche")</li>
+        <li>Oublier les coûts fixes quand l'activité augmente</li>
+        <li>Analyser le résultat net sans regarder le REX et l'EBE</li>
+        <li>Classer les coûts sans préciser l'horizon temporel</li>
+        <li>Ignorer la marge par unité de contrainte (temps, espace…)</li>
+        <li>Confondre cash et résultat comptable</li>
+        <li>Croire que l'EBITDA est un indicateur de trésorerie</li>
+        <li>Comparer des marges entre secteurs sans précautions</li>
+      </ul>
+    </div>
+    <div class="concl-card cc-next">
+      <div class="cc-title-c">Vers le cours suivant</div>
+      <ul class="check-list">
+        <li>Le bilan comptable et la logique actif/passif</li>
+        <li>Le besoin en fonds de roulement (BFR) et la trésorerie</li>
+        <li>La différence entre résultat et flux de trésorerie</li>
+        <li>L'analyse de la liquidité et de la solvabilité</li>
+        <li>Les ratios financiers de pilotage</li>
+        <li>Les bases de la valorisation d'entreprise</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"><span>Le chemin parcouru</span></div>
+
+  <div class="box box-retenir">
+    <div class="box-title">À retenir — Le fil directeur de ce cours</div>
+    <p>Nous sommes partis d'une question simple : <em>est-ce rentable ?</em> Pour y répondre, il faut comprendre comment les revenus se forment (modèles économiques), comment les charges s'organisent (coûts fixes, variables, semi-variables), et comment le compte de résultat et les SIG permettent de décomposer la performance pour la comprendre et l'améliorer.</p>
+    <p style="margin-top:.7rem">Ces outils sont puissants. Ils ne sont pas neutres. Ils mesurent ce qui est mesuré — et ignorent ce qui ne l'est pas encore. Votre rôle, en tant que managers de la transition, est de maîtriser ces outils pour agir avec efficacité, et de les enrichir d'une lecture élargie pour agir avec pertinence.</p>
+  </div>
+
+  <div class="box box-ouverture">
+    <div class="box-title">Pour aller plus loin</div>
+    <p><strong>Lectures recommandées :</strong> Stéphane Trébucq, <em>Comptabilité générale</em> (pour consolider les bases). Kate Raworth, <em>La théorie du Donut</em> (pour l'ouverture systémique). Christian Helfert, <em>Financial Analysis Tools and Techniques</em> (pour les SIG avancés). Rapport de l'EFRAG sur la double matérialité (CSRD, disponible en ligne).</p>
+    <p style="margin-top:.5rem"><strong>À explorer :</strong> Les comptes de résultat "Environmental P&amp;L" publiés par Kering ou Holcim. Les rapports intégrés (IIRC framework) qui tentent de combiner performance financière et extra-financière.</p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer style="background:var(--ink);color:#555;text-align:center;padding:2rem;font-size:.75rem;font-family:var(--font-m)">
+  <div style="margin-bottom:.4rem;color:#444">Regen School — Finance d'entreprise — Cours 2 / 9</div>
+  <div>Document pédagogique · Usage interne · Non destiné à la diffusion commerciale</div>
+</footer>
+
+</main>
+</div>
+
+<script>
+// Scroll progress
+function updateProgress() {
+  const el = document.documentElement;
+  const pct = (el.scrollTop || document.body.scrollTop) / (el.scrollHeight - el.clientHeight) * 100;
+  const fill = document.getElementById('pFill');
+  if (fill) fill.style.width = Math.min(pct, 100) + '%';
+}
+window.addEventListener('scroll', updateProgress, {passive: true});
+
+// Active nav links
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.sidebar nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector('.sidebar nav a[href="#' + e.target.id + '"]');
+      if (active) active.classList.add('active');
+    }
+  });
+}, {rootMargin: '-40% 0px -55% 0px'});
+sections.forEach(s => observer.observe(s));
+
+// Auto-open details that have been scrolled into view in print mode
+window.onbeforeprint = function() {
+  document.querySelectorAll('details').forEach(d => d.open = true);
+};
+</script>
+</body>
+</html>
